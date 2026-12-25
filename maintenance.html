@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>변제기간 관리 센터 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="개인회생 인가 후 변제기간 중 변제계획 변경, 실직·소득 변동 대처, 특별면책 신청 방법을 안내합니다.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="챔로드">
+  <meta property="og:image" content="https://chamroad.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="변제기간 관리 센터 | 챔로드">
+  <meta property="og:description" content="개인회생 인가 후 변제기간 중 변제계획 변경, 실직·소득 변동 대처, 특별면책 신청 방법을 안내합니다.">
+  <meta property="og:url" content="https://chamroad.com/maintenance.html">
+</head>
+<body class="bg-slate-50">
+<div id="header-placeholder"></div>
+
+<section class="bg-blue-700 text-white py-8">
+  <div class="max-w-4xl mx-auto px-4">
+    <h1 class="text-2xl md:text-3xl font-bold mb-1">변제기간 관리 센터</h1>
+    <p class="text-blue-200 text-sm">인가 후 법원이 인가한 변제기간 중 소득 변동·납입 어려움이 생겼을 때 대처 방법을 안내합니다.</p>
+  </div>
+</section>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+
+  <!-- 이용 안내 -->
+  <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 mb-6">
+    <h3 class="font-bold text-slate-800 text-sm mb-1">이런 분을 위한 페이지입니다</h3>
+    <p class="text-xs text-slate-600 leading-relaxed">
+      변제계획 <strong>인가를 이미 받고</strong> 매월 변제금을 납입 중인 분을 위한 안내입니다.
+      아직 신청 전이거나 인가 전 단계라면 <a href="rehabilitation.html" class="text-blue-600 hover:underline font-medium">개인회생 셀프 진행센터</a>를 이용해 주세요.
+    </p>
+  </div>
+
+  <!-- 서류·AI 검토 바로가기 -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <h3 class="font-bold text-slate-800 mb-0.5 text-sm">📌 서류 준비 · 작성 지원 도구</h3>
+    <p class="text-xs text-slate-500 mb-3">증빙 서류의 발급처 확인과 작성한 초안 점검까지 함께 이용하세요. 변경신청·특별면책 서면 예시는 바로 아래에 있습니다.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="documents.html" class="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition-colors card-hover">
+        <span class="text-2xl">📁</span>
+        <div>
+          <div class="font-semibold text-slate-800 text-sm">서류 체크센터</div>
+          <div class="text-xs text-slate-400">서류별 발급처·공식 사이트 링크</div>
+        </div>
+      </a>
+      <a href="ai-review.html" class="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition-colors card-hover">
+        <span class="text-2xl">🤖</span>
+        <div>
+          <div class="font-semibold text-slate-800 text-sm">AI 서류 검토</div>
+          <div class="text-xs text-slate-400">작성한 초안 참고 검토</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 실전 작성예시 라이브러리 -->
+  <div id="example-library" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <h3 class="font-bold text-slate-800 mb-0.5">실전 작성예시</h3>
+    <p class="text-xs text-slate-500 mb-3">
+      가상 인물 <strong class="text-slate-700">김○민 님(월 변제 1,061,457원 × 36회 인가 후 납입 중)</strong>의 사례로,
+      변제기간 중 제출하는 서면이 실제로 어떤 모습인지 보여드립니다.
+    </p>
+    <div id="doc-example-buttons" class="flex flex-wrap gap-2"></div>
+    <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">
+      ※ 가상 사례입니다. 실제 양식은
+      <a href="https://slb.scourt.go.kr/rel/information/min/MinListAction.work?gubun=25" target="_blank" rel="noopener" class="text-blue-600 hover:underline">서울회생법원 양식모음</a> 또는
+      <a href="https://ecfs.scourt.go.kr/psp/index.on?m=PSPA17M01" target="_blank" rel="noopener" class="text-blue-600 hover:underline">전자소송포털</a>에서 확인하세요.
+    </p>
+  </div>
+
+  <!-- 전체 진행률 -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-semibold text-slate-700 text-sm">체크 진행률</span>
+      <span id="maintain-pct" class="text-blue-700 font-bold text-sm">0%</span>
+    </div>
+    <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+      <div id="maintain-bar" class="progress-bar h-full bg-blue-600 rounded-full" style="width:0%"></div>
+    </div>
+    <p class="text-xs text-slate-400 mt-2">해당하는 상황의 가이드만 골라 이용하셔도 됩니다. 각 항목의 <strong>자세히</strong> 버튼에서 구체적인 방법을 확인하세요.</p>
+  </div>
+
+  <!-- 가이드별 체크리스트 -->
+  <div id="steps-container" class="space-y-4"></div>
+
+  <div class="disclaimer-box mt-6">
+    <strong>⚠️ 참고용 안내</strong><br>
+    본 서비스는 법률상담이 아닙니다. 모든 안내는 참고용이며 최종 판단은 법원 결정 및 전문가 검토에 따라 달라질 수 있습니다.
+    구체적인 법률 판단이 필요한 경우 변호사, 법무사, 대한법률구조공단 등 전문가 상담을 권장합니다.
+  </div>
+
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="toast"></div>
+
+<!-- 상세안내 모달 -->
+<div id="example-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" style="display:none!important">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="modal-title" class="font-bold text-slate-800 text-lg"></h3>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">×</button>
+    </div>
+    <div id="modal-content" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+    <button onclick="closeModal()" class="mt-4 w-full py-2.5 bg-blue-700 text-white rounded-lg text-sm font-medium hover:bg-blue-800 transition-colors">닫기</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  initPage('maintenance');
+  requirePackage(['maintain'], '변제기간 관리 패키지');
+
+  const MUST_STYLE = {
+    '필수': 'bg-rose-50 text-rose-600 border border-rose-100',
+    '해당 시 필수': 'bg-amber-50 text-amber-700 border border-amber-100',
+    '권장': 'bg-blue-50 text-blue-700 border border-blue-100',
+  };
+
+  // 첫 가이드는 구매 전 미리보기로 공개한다. 이후 상세와 서식 예시는 Worker에서만 받는다.
+  const MAINTAIN_STEPS_FREE = [
+  {
+    "title": "가이드 1 · 변제계획 변경 신청",
+    "items": [
+      {
+        "id": "m1-1",
+        "text": "인가 후 변제계획에서 정한 사항을 변경할 필요가 생긴 사유 확인",
+        "hint": "변경 필요 사유와 증빙, 변경안 인가요건 확인",
+        "must": "필수",
+        "guide": "인가 후 소득·재산 변동 등 인가된 변제계획에서 정한 사항을 변경할 필요가 생긴 사유가 있어야 합니다(대법원 2019. 3. 19. 자 2018마6364 결정). 실직, 이직에 따른 급여 감소, 질병으로 인한 근로 곤란, 폐업 등이 대표적입니다. 변경안을 제출했다고 자동으로 인가되는 것은 아니며, 법 제619조 제2항이 준용하는 인가요건을 충족하는지는 법원이 심리·판단합니다.\n변경 전 월 ○○원 → 변경 후 월 ○○원처럼 변동 내용을 수치와 증빙으로 정리하세요."
+      },
+      {
+        "id": "m1-2",
+        "text": "소득 변동 증빙서류 준비",
+        "hint": "급여명세서·퇴직증명서·진단서·폐업사실증명원 등",
+        "must": "필수",
+        "guide": "급여 감소는 변경 전후 급여명세서(또는 새 근로계약서), 실직은 퇴직증명서와 고용보험 자격상실 이력, 질병은 진단서, 폐업은 폐업사실증명원(홈택스 발급)으로 증빙합니다.\n증빙 없는 변경 신청은 받아들여지기 어렵습니다.",
+        "links": [
+          {
+            "label": "국세청 홈택스",
+            "url": "https://www.hometax.go.kr"
+          },
+          {
+            "label": "고용보험",
+            "url": "https://www.ei.go.kr"
+          }
+        ],
+        "ex": {
+          "title": "증빙 서류 → 실전 예시로 확인",
+          "content": "상황별 증빙 서류와 발급처는 페이지 상단 \"실전 작성예시 → 소득 변동 증빙 정리표\" 버튼에서 표로 확인할 수 있습니다."
+        }
+      },
+      {
+        "id": "m1-3",
+        "text": "변경된 소득 기준으로 월 납입 가능액 다시 계산",
+        "hint": "생계비를 제외하고 실제 납입 가능한 금액",
+        "must": "필수",
+        "guide": "기준중위소득 60%는 새 월 소득에서 공제할 생계비를 확인하기 위한 출발점일 뿐, 법원이 인정한 가용소득을 자동으로 확정하지 않습니다. 실제 부양가족, 주거비·의료비 등 추가 사정과 증빙을 반영해 법원 양식으로 다시 계산하고, 변경 전후 소득과 지출 자료를 함께 내세요."
+      },
+      {
+        "id": "m1-4",
+        "text": "변제계획 변경안 작성",
+        "hint": "법원 양식 — 공식 사이트에서 다운로드",
+        "must": "필수",
+        "guide": "법원 양식을 사용하세요(서울회생법원 양식모음·전자소송포털에서 다운로드). 변경 전/후의 월 변제액·기간이 비교되도록 작성하고, 변경 사유와 증빙을 함께 냅니다.\n상단 실전 작성예시에서 완성 형태를 확인할 수 있습니다.",
+        "links": [
+          {
+            "label": "서울회생법원 양식모음",
+            "url": "https://slb.scourt.go.kr/rel/information/min/MinListAction.work?gubun=25"
+          },
+          {
+            "label": "전자소송포털",
+            "url": "https://ecfs.scourt.go.kr/psp/index.on?m=PSPA17M01"
+          }
+        ],
+        "ex": {
+          "title": "변경신청 → 실전 예시로 확인",
+          "content": "완성된 형태의 예시는 페이지 상단 \"실전 작성예시 → 변제계획 변경신청\" 버튼에서 확인할 수 있습니다.\n\n핵심 구조\n① 사건번호·채무자\n② 변경 사유 (언제, 무엇이, 얼마나 변동했는지 + 증빙)\n③ 변경 전 → 변경 후 비교 (월 변제액·기간)\n④ 첨부서류 목록"
+        }
+      },
+      {
+        "id": "m1-5",
+        "text": "담당 법원에 변경안 제출",
+        "hint": "전자소송 또는 법원 접수창구, 사건번호 기재",
+        "must": "필수",
+        "guide": "사건번호를 기재해 전자소송 또는 법원 접수창구로 제출합니다. 제출 후 회생위원에게도 변경 신청 사실을 알려두면 이후 안내를 받기 쉽습니다. 법원이 변동 상황을 조사한 후 변경 인가 여부를 결정합니다."
+      }
+    ],
+    "example": {
+      "title": "변제계획 변경 신청 안내",
+      "content": "[변제계획 변경이란]\n인가된 변제계획에 따라 변제가 완료되기 전, 변제계획에서 정한 사항을 변경할 필요가 생긴 경우 변경안을 제출하는 절차입니다(채무자회생법 제619조).\n\n■ 누가 신청할 수 있나\n채무자 본인, 회생위원, 개인회생채권자\n\n■ 언제까지 가능한가\n변제계획에 따른 변제가 완료되기 전까지\n\n■ 어떤 경우에 가능한가\n인가 후 소득·재산 변동 등 기존 변제계획에서 정한 사항의 변경이 필요한 사유가 새로 발생한 경우\n(변경안은 법 제619조 제2항이 준용하는 인가요건을 충족해야 하며, 제출만으로 확정되지 않음)\n\n■ 유의사항\n- 변제기간은 변제개시일부터 3년을 초과할 수 없습니다. 다만 법 제614조 제1항 제4호의 요건을 충족하기 위하여 필요한 경우 등 특별한 사정이 있으면 5년 이내로 정할 수 있습니다(채무자회생법 제611조 제5항).\n- 변경안은 법원이 인가요건을 심리한 뒤 결정합니다.\n\n※ 변경안 양식은 서울회생법원 양식모음·전자소송포털에서 확인하세요."
+    }
+  }
+];
+
+  // 유료 본문을 받기 전에도 전체 진행률을 계산할 수 있는 제목·id 뼈대만 공개한다.
+  const MAINTAIN_STEPS_SKELETON = [
+  {
+    "title": "가이드 2 · 실직·소득 변동 대처",
+    "ids": [
+      "m2-1",
+      "m2-2",
+      "m2-3",
+      "m2-4",
+      "m2-5",
+      "m2-6"
+    ]
+  },
+  {
+    "title": "가이드 3 · 특별면책 신청",
+    "ids": [
+      "m3-1",
+      "m3-2",
+      "m3-3",
+      "m3-4",
+      "m3-5"
+    ]
+  }
+];
+  const lockedStep = (step) => ({
+    title: step.title,
+    locked: true,
+    example: null,
+    items: step.ids.map(id => ({ id })),
+  });
+
+  let MAINTAIN_STEPS = MAINTAIN_STEPS_FREE.concat(MAINTAIN_STEPS_SKELETON.map(lockedStep));
+  let DOC_EXAMPLES = [];
+  let paidState = 'none';          // none · loading · ok · error
+  let paidOpenAuthorized = false;  // 사전 고지를 확인한 뒤에만 서버 본문을 요청한다
+  let paidPromise = null;
+
+  async function loadPaidContent() {
+    if (paidState === 'ok') return true;
+    if (!paidOpenAuthorized) return false;
+    if (paidPromise) return paidPromise;
+    if (typeof Auth === 'undefined' || !Auth.isLoggedIn()) return false;
+
+    paidState = 'loading';
+    paidPromise = (async () => {
+      try {
+        const res = await fetch(API_BASE + '/api/content/open', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + Auth.getSession().token,
+          },
+          body: JSON.stringify({
+            type: 'maintain',
+            consent: true,
+            consentVersion: 'content-open-v1',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !Array.isArray(data.steps)) {
+          throw new Error(data.error || 'bad response');
+        }
+        MAINTAIN_STEPS = MAINTAIN_STEPS_FREE.concat(data.steps);
+        DOC_EXAMPLES = Array.isArray(data.docExamples) ? data.docExamples : [];
+        paidState = 'ok';
+        return true;
+      } catch (error) {
+        paidState = 'error';
+        return false;
+      } finally {
+        paidPromise = null;
+      }
+    })();
+    return paidPromise;
+  }
+
+  async function openPaidContent() {
+    if (paidState === 'ok') return true;
+    if (isPreview()) return false;
+    if (!paidOpenAuthorized) {
+      if (!(await confirmContentOpen())) return false;
+      paidOpenAuthorized = true;
+    }
+    return loadPaidContent();
+  }
+
+  async function openPaidContentAndRender() {
+    await openPaidContent();
+    renderSteps();
+    renderExampleButtons();
+  }
+
+  async function retryPaidContent() {
+    paidState = 'none';
+    renderSteps();
+    renderExampleButtons();
+    await openPaidContent();
+    renderSteps();
+    renderExampleButtons();
+  }
+
+  function contentStateCard() {
+    if (paidState === 'error') {
+      return `<div class="bg-white rounded-2xl shadow-sm border border-red-200 p-6 text-center">
+        <p class="text-sm text-slate-700 font-medium mb-1">내용을 불러오지 못했습니다</p>
+        <p class="text-xs text-slate-500 mb-4">일시적인 연결 문제일 수 있습니다. 이용권은 그대로 있으니 다시 시도해 주세요.</p>
+        <button onclick="retryPaidContent()" class="bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-blue-800 transition-colors">다시 시도</button>
+      </div>`;
+    }
+    if (paidState === 'loading') {
+      return `<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 text-center">
+        <p class="text-sm text-slate-500">내용을 불러오는 중입니다…</p>
+      </div>`;
+    }
+    return `<div class="bg-white rounded-2xl shadow-sm border border-blue-200 p-6 text-center">
+      <p class="text-sm text-slate-700 font-medium mb-1">구매한 유료 내용을 열 수 있습니다</p>
+      <p class="text-xs text-slate-500 mb-4">버튼을 누르면 환불 제한 안내를 먼저 확인한 뒤 서버에서 내용을 불러옵니다. 페이지 방문만으로는 제공이 시작되지 않습니다.</p>
+      <button onclick="openPaidContentAndRender()" class="bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-blue-800 transition-colors">안내 확인 후 내용 열기</button>
+    </div>`;
+  }
+
+  function renderExampleButtons() {
+    // 미리보기에서는 서식 예시 라이브러리를 잠근다. DOM 구조는 그대로 두고 버튼만 비운다.
+    const lib = document.getElementById('example-library');
+    lib.querySelectorAll('.preview-lock').forEach(n => n.remove());
+    if (isPreview()) {
+      document.getElementById('doc-example-buttons').innerHTML = '';
+      lib.appendChild(previewLockCard('서식 예시는 변제기간 관리 패키지 전용입니다'));
+      return;
+    }
+    if (paidState !== 'ok') {
+      document.getElementById('doc-example-buttons').innerHTML = contentStateCard();
+      return;
+    }
+    document.getElementById('doc-example-buttons').innerHTML = DOC_EXAMPLES.map((d, i) => `
+      <button onclick="showDocExample(${i})" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+        <span>${d.icon}</span><span class="font-medium">${d.name}</span>
+      </button>`).join('');
+  }
+
+  function itemDetailHtml(item) {
+    const links = (item.links || []).map(l =>
+      `<a href="${l.url}"${l.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} class="inline-flex items-center gap-1 text-[11px] text-blue-700 bg-white border border-blue-200 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">${l.label} ${l.url.startsWith('http') ? '↗' : '→'}</a>`).join(' ');
+    const exBtn = item.ex
+      ? `<button onclick="showExample('${encodeURIComponent(item.ex.title)}','${encodeURIComponent(item.ex.content)}')" class="text-[11px] text-blue-700 bg-white border border-blue-200 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">📝 이 항목 작성예시</button>`
+      : '';
+    return `
+      <div id="detail-${item.id}" class="hidden ml-7 mr-1 mb-2 bg-slate-50 border border-slate-100 rounded-xl p-3.5">
+        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mb-1.5 ${MUST_STYLE[item.must] || MUST_STYLE['권장']}">${item.must || '권장'}</span>
+        <p class="text-xs text-slate-600 leading-relaxed">${item.guide.replace(/\n/g, '<br>')}</p>
+        ${(links || exBtn) ? `<div class="flex flex-wrap gap-1.5 mt-2.5">${links} ${exBtn}</div>` : ''}
+      </div>`;
+  }
+
+  // 필수가 아닌 항목은 상황에 따라 '해당없음' 처리 가능
+  function isOptional(item) { return (item.must || '권장') !== '필수'; }
+
+  function stateOf(saved, item) {
+    const v = saved[item.id];
+    if (v === true) return 'done';
+    if (v === 'na' && isOptional(item)) return 'na';
+    return '';
+  }
+
+  function itemRowHtml(item, state) {
+    const checked = state === 'done';
+    const na = state === 'na';
+    const naBtn = isOptional(item) ? `
+      <button onclick="toggleNA('${item.id}')" id="nabtn-${item.id}"
+        class="shrink-0 text-xs px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap mt-0.5 ${na ? 'bg-slate-200 text-slate-600 border-slate-300 font-semibold' : 'text-slate-500 border-slate-200 hover:bg-slate-50'}">해당없음</button>` : '';
+    return `
+      <div class="py-1">
+        <div class="checklist-item flex items-start gap-3 py-2 ${checked ? 'completed' : ''} ${na ? 'na' : ''}" id="wrap-${item.id}">
+          <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} ${na ? 'disabled' : ''}
+            onchange="toggleCheck('${item.id}')"
+            class="mt-0.5 w-4 h-4 accent-blue-700 flex-shrink-0 cursor-pointer ${na ? 'opacity-40' : ''}">
+          <label for="${item.id}" class="cursor-pointer flex-1 min-w-0">
+            <span class="item-name text-sm font-medium text-slate-700">${item.text}</span>
+            ${na ? '<span class="inline-block ml-1 text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded-full align-middle">해당없음 처리</span>' : ''}
+            <span class="block text-xs text-slate-400 mt-0.5">${item.hint}</span>
+          </label>
+          ${naBtn}
+          <button onclick="toggleDetail('${item.id}')" id="dbtn-${item.id}"
+            class="shrink-0 text-xs text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap mt-0.5">자세히</button>
+        </div>
+        ${itemDetailHtml(item)}
+      </div>`;
+  }
+
+  // 진행률: 필수는 체크만, 선택 항목은 체크 또는 '해당없음'이면 처리 완료로 카운트
+  function countProgress(saved) {
+    let total = 0, done = 0;
+    MAINTAIN_STEPS.forEach(s => s.items.forEach(item => {
+      total++;
+      const st = stateOf(saved, item);
+      if (st === 'done' || st === 'na') done++;
+    }));
+    return { total, done };
+  }
+
+  function renderSteps() {
+    const saved = Storage.load('maintain_checks') || {};
+    // 구매자도 버튼을 누르기 전에는 무료 첫 가이드와 열기 카드만 본다.
+    // 미구매자는 제목·id 뼈대를 렌더한 뒤 첫 가이드 이후를 잠근다.
+    const steps = !isPreview() && paidState !== 'ok' ? MAINTAIN_STEPS_FREE : MAINTAIN_STEPS;
+    let html = steps.map(step => {
+      if (step.locked) {
+        return `<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+          <h3 class="font-bold text-slate-800">${step.title}</h3>
+        </div>`;
+      }
+      const items = step.items.map(item => itemRowHtml(item, stateOf(saved, item))).join('');
+
+      return `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="flex items-center justify-between p-5 border-b border-slate-100">
+            <h3 class="font-bold text-slate-800">${step.title}</h3>
+            <button onclick="showExample('${encodeURIComponent(step.example.title)}','${encodeURIComponent(step.example.content)}')"
+              class="text-xs text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap ml-2">
+              상세안내
+            </button>
+          </div>
+          <div class="px-5 py-3 divide-y divide-slate-50">${items}</div>
+        </div>`;
+    }).join('');
+
+    if (!isPreview() && paidState !== 'ok') html += contentStateCard();
+
+    document.getElementById('steps-container').innerHTML = html;
+    // 미리보기(미구매): 첫 항목만 열어 두고 나머지를 잠근다 — main.js requirePackage 주석 참조
+    lockSection(document.getElementById('steps-container'), 1, '나머지 항목은 변제기간 관리 패키지 전용입니다');
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+  }
+
+  function toggleDetail(id) {
+    const panel = document.getElementById('detail-' + id);
+    const btn = document.getElementById('dbtn-' + id);
+    const nowHidden = panel.classList.toggle('hidden');
+    if (btn) btn.textContent = nowHidden ? '자세히' : '접기';
+  }
+
+  function toggleCheck(id) {
+    const saved = Storage.load('maintain_checks') || {};
+    const el = document.getElementById(id);
+    if (el.checked) saved[id] = true; else delete saved[id];
+    if (!Storage.save('maintain_checks', saved)) { el.checked = !el.checked; return; }
+    const wrap = document.getElementById('wrap-' + id);
+    if (wrap) wrap.classList.toggle('completed', el.checked);
+
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+    if (el.checked) showToast('항목을 완료했습니다.', 'success');
+  }
+
+  // '해당없음' 토글 — 체크 또는 해당없음이면 처리 완료로 진행률에 반영
+  function toggleNA(id) {
+    const saved = Storage.load('maintain_checks') || {};
+    const isNA = saved[id] === 'na';
+    if (isNA) { delete saved[id]; } else { saved[id] = 'na'; }
+    if (!Storage.save('maintain_checks', saved)) return;
+    const item = MAINTAIN_STEPS.flatMap(s => s.items).find(i => i.id === id);
+    if (item) {
+      const row = document.getElementById('wrap-' + id).parentElement;
+      row.outerHTML = itemRowHtml(item, stateOf(saved, item));
+    }
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+    if (!isNA) showToast('해당없음으로 표시했습니다.', 'info');
+  }
+
+  function updateProgress(done, total) {
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('maintain-bar').style.width = pct + '%';
+    document.getElementById('maintain-pct').textContent = pct + '% (' + done + '/' + total + ')';
+  }
+
+  function showExample(title, content) {
+    document.getElementById('modal-title').textContent = decodeURIComponent(title);
+    const box = document.getElementById('modal-content');
+    box.classList.add('whitespace-pre-line');
+    box.textContent = decodeURIComponent(content);
+    document.getElementById('example-modal').style.removeProperty('display');
+  }
+
+  async function showDocExample(i) {
+    // 서식 작성예시 열람 = 제공 개시(환불 기준). 처음이면 사전 고지 후 동의를 받는다.
+    if (paidState !== 'ok' && !(await openPaidContent())) {
+      renderSteps();
+      renderExampleButtons();
+      return;
+    }
+    const d = DOC_EXAMPLES[i];
+    if (!d) return;
+    document.getElementById('modal-title').textContent = d.name + ' — 작성예시';
+    const box = document.getElementById('modal-content');
+    box.classList.remove('whitespace-pre-line');
+    box.innerHTML = d.html;
+    document.getElementById('example-modal').style.removeProperty('display');
+  }
+
+  function closeModal() {
+    document.getElementById('example-modal').style.setProperty('display', 'none', 'important');
+  }
+
+  renderSteps();
+  renderExampleButtons();
+  initTempSave(() => countProgress(Storage.load('maintain_checks') || {}));
+
+  // 구매 판정은 서버 응답 뒤에 확정된다 — 바뀌면 다시 그린다(미리보기 ↔ 전체)
+  document.addEventListener('chamroad:gate', () => {
+    if (isPreview()) {
+      MAINTAIN_STEPS = MAINTAIN_STEPS_FREE.concat(MAINTAIN_STEPS_SKELETON.map(lockedStep));
+      DOC_EXAMPLES = [];
+      paidState = 'none';
+      paidOpenAuthorized = false;
+    }
+    renderSteps();
+    renderExampleButtons();
+  });
+</script>
+</body>
+</html>

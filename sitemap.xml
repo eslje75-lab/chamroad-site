@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://chamroad.com/index.html</loc><changefreq>monthly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://chamroad.com/diagnosis.html</loc><changefreq>monthly</changefreq><priority>0.9</priority></url>
+  <url><loc>https://chamroad.com/compare.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chamroad.com/rehabilitation.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chamroad.com/bankruptcy.html</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://chamroad.com/bankruptcy-after.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chamroad.com/documents.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chamroad.com/numcheck.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chamroad.com/ai-review.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://chamroad.com/discharge.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chamroad.com/resources.html</loc><changefreq>monthly</changefreq><priority>0.7</priority></url>
+  <url><loc>https://chamroad.com/pricing.html</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+  <url><loc>https://chamroad.com/about.html</loc><changefreq>yearly</changefreq><priority>0.5</priority></url>
+  <url><loc>https://chamroad.com/terms.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://chamroad.com/privacy.html</loc><changefreq>yearly</changefreq><priority>0.3</priority></url>
+</urlset>

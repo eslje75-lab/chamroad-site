@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>운영 대시보드 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+</head>
+<body class="bg-slate-50">
+<div id="header-placeholder"></div>
+
+<section class="bg-slate-800 text-white py-8">
+  <div class="max-w-5xl mx-auto px-4">
+    <h1 class="text-2xl md:text-3xl font-bold mb-1">운영 대시보드</h1>
+    <p class="text-slate-400 text-sm">회원 · 결제 · AI 검토 현황 (운영자 전용)</p>
+  </div>
+</section>
+
+<div class="max-w-5xl mx-auto px-4 py-8">
+
+  <!-- 로딩 -->
+  <div id="loading" class="text-center py-16 text-slate-400 text-sm">불러오는 중...</div>
+
+  <!-- 권한 없음 -->
+  <div id="denied" class="hidden text-center py-16">
+    <div class="w-14 h-14 rounded-full bg-red-50 flex items-center justify-center mx-auto mb-4">
+      <svg class="w-7 h-7 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/></svg>
+    </div>
+    <p class="text-slate-700 font-semibold mb-1">접근 권한이 없습니다</p>
+    <p class="text-slate-400 text-sm mb-4">운영자 계정으로 로그인해야 합니다.</p>
+    <a href="login.html?next=admin.html" class="inline-block bg-blue-700 text-white px-5 py-2.5 rounded-xl text-sm font-medium hover:bg-blue-800 transition-colors">로그인</a>
+  </div>
+
+  <!-- 대시보드 -->
+  <div id="dashboard" class="hidden space-y-6">
+
+    <!-- ⚡ 운영 상태 — 소진되면 서비스가 조용히 멈추는 것들 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <div class="flex items-center justify-between flex-wrap gap-2 mb-1">
+        <h3 class="font-bold text-slate-800">⚡ 운영 상태</h3>
+        <button type="button" onclick="loadOps()" class="text-xs text-blue-700 hover:underline">새로고침</button>
+      </div>
+      <p class="text-xs text-slate-400 mb-3">잔액·한도가 바닥나면 <strong class="text-slate-500">에러 없이 기능만 멈춥니다.</strong> 여기서 한 번에 확인하세요.</p>
+      <div id="ops-box" class="text-sm text-slate-400">불러오는 중...</div>
+    </div>
+
+    <!-- 통계 카드 -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="text-xs text-slate-500 mb-1">전체 회원</div>
+        <div class="text-2xl font-extrabold text-slate-800"><span id="s-users">-</span><span class="text-sm font-normal text-slate-400">명</span></div>
+        <div class="text-xs text-blue-600 mt-1">오늘 +<span id="s-today">0</span></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="text-xs text-slate-500 mb-1">결제 완료</div>
+        <div class="text-2xl font-extrabold text-slate-800"><span id="s-paid">-</span><span class="text-sm font-normal text-slate-400">건</span></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="text-xs text-slate-500 mb-1">누적 매출</div>
+        <div class="text-2xl font-extrabold text-blue-700"><span id="s-revenue">-</span></div>
+      </div>
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-4">
+        <div class="text-xs text-slate-500 mb-1">AI 검토 누적</div>
+        <div class="text-2xl font-extrabold text-slate-800"><span id="s-ai">-</span><span class="text-sm font-normal text-slate-400">회</span></div>
+      </div>
+    </div>
+
+    <!-- 테스트 지급 (결제 없이 패키지 부여 — 개발·지인 테스트용) -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <h2 class="font-bold text-slate-800 mb-1">🧪 테스트 지급 <span class="text-xs font-normal text-slate-400">(결제 없이 패키지 부여)</span></h2>
+      <p class="text-xs text-slate-500 mb-3">가입된 회원 이메일로 패키지를 지급합니다. 매출에는 잡히지 않으며, 아래 결제 내역에서 '회수'할 수 있습니다. 지급 후 해당 회원이 다시 로그인하면 반영됩니다.</p>
+      <div class="flex flex-col sm:flex-row gap-2">
+        <input id="grant-email" type="email" placeholder="회원 이메일" class="flex-1 border border-slate-200 rounded-lg px-3 py-2 text-sm">
+        <select id="grant-pkg" class="border border-slate-200 rounded-lg px-3 py-2 text-sm">
+          <option value="rehab-full">회생 완주</option>
+          <option value="bankrupt-full">파산 완주</option>
+          <option value="maintain">변제기간 관리</option>
+          <option value="correction-rehab">보정권고 대응</option>
+          <option value="correction-bankrupt">보정명령 대응</option>
+        </select>
+        <button onclick="grantTest()" class="bg-blue-700 text-white px-4 py-2 rounded-lg text-sm hover:bg-blue-800 transition-colors whitespace-nowrap">지급</button>
+      </div>
+    </div>
+
+    <!-- 결제 내역 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <h2 class="font-bold text-slate-800 mb-3">💳 결제 내역 <span class="text-xs font-normal text-slate-400">(최근 100건)</span></h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
+              <th class="py-2 pr-3 font-medium">일시</th>
+              <th class="py-2 pr-3 font-medium">이메일</th>
+              <th class="py-2 pr-3 font-medium">패키지</th>
+              <th class="py-2 pr-3 font-medium text-right">금액</th>
+              <th class="py-2 pr-3 font-medium">상태</th>
+              <th class="py-2 font-medium"></th>
+            </tr>
+          </thead>
+          <tbody id="pay-rows"></tbody>
+        </table>
+      </div>
+      <div id="pay-empty" class="hidden text-center py-8 text-slate-400 text-sm">결제 내역이 없습니다.</div>
+    </div>
+
+    <!-- 청약철회 신청 — 미처리 건을 결제 내역보다 위에 두어 놓치지 않게 한다 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <h2 class="font-bold text-slate-800 mb-1">🧾 청약철회 신청 <span id="wd-count" class="text-xs font-normal text-slate-400"></span></h2>
+      <p class="text-xs text-slate-500 mb-3">미처리 건이 위에 옵니다. <strong>이용 개시 '있음'</strong>이면 이미 열어 본 부분이 있는 건이라 검토가 필요합니다. 처리는 아래 [환불]을 누르면 됩니다 — 결제 취소·이용권 회수·신청 종결·이용자 안내 메일이 함께 처리됩니다.</p>
+      <div id="wd-rows" class="space-y-2.5"></div>
+      <div id="wd-empty" class="hidden text-center py-8 text-slate-400 text-sm">청약철회 신청이 없습니다.</div>
+    </div>
+
+    <!-- 익명 분석 (최근 30일) -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <h2 class="font-bold text-slate-800 mb-1">📈 이용 분석 <span class="text-xs font-normal text-slate-400">(최근 30일 · 익명 집계)</span></h2>
+      <p class="text-xs text-slate-500 mb-3">개인·IP를 저장하지 않는 익명 통계입니다. 진단·결제 퍼널로 이탈 구간을 확인하세요.</p>
+      <div id="analytics-body" class="grid gap-4 sm:grid-cols-2"></div>
+      <div id="analytics-empty" class="hidden text-center py-6 text-slate-400 text-sm">아직 집계된 데이터가 없습니다.</div>
+    </div>
+
+    <!-- 회원 목록 -->
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+      <h2 class="font-bold text-slate-800 mb-3">👥 회원 목록 <span class="text-xs font-normal text-slate-400">(최근 100명)</span></h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm">
+          <thead>
+            <tr class="text-left text-xs text-slate-400 border-b border-slate-100">
+              <th class="py-2 pr-3 font-medium">가입일</th>
+              <th class="py-2 pr-3 font-medium">이름</th>
+              <th class="py-2 pr-3 font-medium">이메일</th>
+              <th class="py-2 font-medium">연락처</th>
+            </tr>
+          </thead>
+          <tbody id="user-rows"></tbody>
+        </table>
+      </div>
+      <div id="user-empty" class="hidden text-center py-8 text-slate-400 text-sm">회원이 없습니다.</div>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="toast"></div>
+
+<script src="js/main.js"></script>
+<script>
+  initPage('admin');
+
+  const PACKAGE_NAMES = {
+    'rehab-full': '회생 완주', 'maintain': '변제기간 관리', 'correction-rehab': '보정권고 대응',
+    'bankrupt-full': '파산 완주', 'correction-bankrupt': '보정명령 대응',
+  };
+  const STATUS_BADGE = {
+    paid: '<span class="text-green-700 bg-green-50 px-2 py-0.5 rounded-full text-xs">완료</span>',
+    pending: '<span class="text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full text-xs">대기</span>',
+    failed: '<span class="text-red-600 bg-red-50 px-2 py-0.5 rounded-full text-xs">실패</span>',
+    refunded: '<span class="text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full text-xs">환불</span>',
+    test: '<span class="text-blue-700 bg-blue-50 px-2 py-0.5 rounded-full text-xs">테스트</span>',
+    revoked: '<span class="text-slate-400 bg-slate-100 px-2 py-0.5 rounded-full text-xs">회수됨</span>',
+  };
+  // 작은따옴표까지 이스케이프한다(심층방어). 다만 이것만으로 XSS가 막히지는 않는다 —
+  // 인라인 onclick 안에서는 &#39;가 다시 '로 디코드된다. 진짜 방어는 아래 data-* + 위임 핸들러다.
+  const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+  const won = (n) => (n || 0).toLocaleString('ko-KR') + '원';
+  const fmtDate = (ms) => { if (!ms) return '-'; const d = new Date(ms); return `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`; };
+  const fmtDateStr = (s) => s ? String(s).slice(0, 10) : '-';
+
+  async function load() {
+    if (!Auth.isLoggedIn()) { showDenied(); return; }
+    try {
+      const res = await fetch(API_BASE + '/api/admin/overview', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getSession().token },
+      });
+      if (res.status === 403 || res.status === 401) { showDenied(); return; }
+      const j = await res.json();
+      if (!j.ok) { showDenied(); return; }
+      render(j);
+    } catch (e) {
+      document.getElementById('loading').textContent = '서버에 연결할 수 없습니다.';
+    }
+  }
+
+  let _grantBusy = false;
+  async function grantTest() {
+    if (_grantBusy) return;
+    const email = document.getElementById('grant-email').value.trim();
+    const pkg = document.getElementById('grant-pkg').value;
+    if (!email) { alert('회원 이메일을 입력하세요.'); return; }
+    _grantBusy = true;
+    try {
+      const res = await fetch(API_BASE + '/api/admin/grant', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getSession().token },
+        body: JSON.stringify({ email, package: pkg }),
+      });
+      const j = await res.json();
+      if (!j.ok) { alert(j.error || '지급에 실패했습니다.'); return; }
+      document.getElementById('grant-email').value = '';
+      alert('테스트 지급이 완료되었습니다.\n' + email + ' 님이 다시 로그인하면 반영됩니다.');
+      load();
+    } catch (e) {
+      alert('서버에 연결할 수 없습니다.');
+    } finally {
+      _grantBusy = false;
+    }
+  }
+
+  async function revokeTest(paymentId, email) {
+    if (_refundBusy) return;
+    if (!confirm(`${email} 님의 테스트 지급을 회수합니다.\n이용권이 제거됩니다. 계속하시겠습니까?`)) return;
+    _refundBusy = true;
+    try {
+      const res = await fetch(API_BASE + '/api/admin/revoke-test', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getSession().token },
+        body: JSON.stringify({ paymentId }),
+      });
+      const j = await res.json();
+      if (!j.ok) { alert(j.error || '회수에 실패했습니다.'); return; }
+      alert('회수가 완료되었습니다.');
+      load();
+    } catch (e) {
+      alert('서버에 연결할 수 없습니다.');
+    } finally {
+      _refundBusy = false;
+    }
+  }
+
+  let _refundBusy = false;
+  async function refund(paymentId, email, amount) {
+    if (_refundBusy) return;
+    if (!confirm(`${email} 님의 결제 ${won(amount)}을(를) 환불합니다.\n\n포트원에서 결제가 취소되고 이용권이 회수됩니다. 되돌릴 수 없습니다.\n계속하시겠습니까?`)) return;
+    _refundBusy = true;
+    try {
+      const res = await fetch(API_BASE + '/api/admin/refund', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getSession().token },
+        body: JSON.stringify({ paymentId }),
+      });
+      const j = await res.json();
+      if (!j.ok) { alert(j.error || '환불에 실패했습니다.'); return; }
+      alert('환불이 완료되었습니다.');
+      load();
+    } catch (e) {
+      alert('서버에 연결할 수 없습니다.');
+    } finally {
+      _refundBusy = false;
+    }
+  }
+
+  /* 🔴 버튼에 onclick 문자열을 조립하지 말 것. 이 화면은 이용자가 정한 문자열(이메일)을 그린다.
+     HTML 파서는 속성값의 문자 참조를 **JS로 컴파일하기 전에** 디코드한다. 그래서 esc()로 따옴표를
+     &#39;로 바꿔 놔도 인라인 핸들러 안에서는 '로 되돌아가 문자열을 탈출한다 — 이스케이프로는 못 막는다
+     (2026-08-15 headless Chrome으로 실측 확인). data-*는 같은 디코드가 일어나도 **값으로만** 읽히므로
+     코드가 되지 않는다. 새 버튼을 추가할 때도 이 방식을 따를 것. */
+  document.addEventListener('click', (e) => {
+    const r = e.target.closest && e.target.closest('.js-refund');
+    if (r) { refund(r.dataset.pid, r.dataset.email, Number(r.dataset.amount)); return; }
+    const v = e.target.closest && e.target.closest('.js-revoke');
+    if (v) revokeTest(v.dataset.pid, v.dataset.email);
+  });
+
+  function showDenied() {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('denied').classList.remove('hidden');
+  }
+
+  const PAGE_NAMES = {
+    index:'홈', diagnosis:'채무진단', result:'진단결과', rehabilitation:'개인회생', bankruptcy:'개인파산',
+    maintenance:'변제기간 관리', supplement:'보정 대응', setup:'맞춤 준비', documents:'서류 체크리스트',
+    'ai-review':'AI 서류검토', resources:'FAQ', pricing:'요금제', mypage:'마이페이지', about:'운영자 소개',
+    login:'로그인', terms:'이용약관', privacy:'개인정보처리방침', compare:'비교', admin:'관리자',
+  };
+
+  function bar(label, value, max, color) {
+    const pct = max > 0 ? Math.round((value / max) * 100) : 0;
+    return `<div class="flex items-center gap-2 text-sm mb-1.5">
+      <div class="w-28 shrink-0 text-slate-600 truncate">${esc(label)}</div>
+      <div class="flex-1 bg-slate-100 rounded-full h-4 overflow-hidden"><div class="${color} h-4 rounded-full" style="width:${pct}%"></div></div>
+      <div class="w-12 shrink-0 text-right text-slate-700 font-medium">${value.toLocaleString('ko-KR')}</div>
+    </div>`;
+  }
+
+  // 청약철회 신청 목록. 판단에 필요한 것(사유·이용 개시 여부·경과일)을 카드 하나에 모은다.
+  function renderWithdrawals(rows) {
+    const box = document.getElementById('wd-rows');
+    const pending = rows.filter(w => w.status === 'pending').length;
+    document.getElementById('wd-count').textContent =
+      rows.length ? (pending ? `(미처리 ${pending}건 / 전체 ${rows.length}건)` : `(전체 ${rows.length}건)`) : '';
+    document.getElementById('wd-empty').classList.toggle('hidden', rows.length > 0);
+    if (!rows.length) { box.innerHTML = ''; return; }
+
+    box.innerHTML = rows.map(w => {
+      const isPending = w.status === 'pending';
+      const started = !!w.first_access_at;
+      const days = w.paid_at ? Math.floor((Date.now() - w.paid_at) / 86400000) : null;
+      const badge = isPending
+        ? '<span class="text-[11px] font-bold px-2 py-0.5 rounded-full bg-amber-500 text-white">미처리</span>'
+        : w.status === 'auto_refunded'
+          ? '<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-green-100 text-green-700">자동환불됨</span>'
+          : '<span class="text-[11px] font-medium px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">처리완료</span>';
+      return `
+      <div class="border ${isPending ? 'border-amber-300 bg-amber-50' : 'border-slate-100 bg-white'} rounded-xl p-3.5">
+        <div class="flex items-start justify-between gap-3 flex-wrap">
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              ${badge}
+              <span class="text-sm font-semibold text-slate-800">${PACKAGE_NAMES[w.package] || esc(w.package || '-')}</span>
+              <span class="text-sm text-slate-600">${won(w.amount)}</span>
+            </div>
+            <div class="text-xs text-slate-600 mt-1.5">${esc(w.email)}</div>
+            <div class="text-[11px] text-slate-400 break-all mt-0.5">주문번호 ${esc(w.payment_id)}</div>
+          </div>
+          <div class="text-right shrink-0">
+            <div class="text-xs text-slate-500">신청 ${fmtDate(w.created_at)}</div>
+            <div class="text-[11px] mt-1 ${started ? 'text-red-600 font-medium' : 'text-green-600 font-medium'}">
+              이용 개시 ${started ? '있음' : '없음'}${days !== null ? ` · 결제 후 ${days}일` : ''}
+            </div>
+            ${w.payment_status === 'paid'
+              ? `<button class="js-refund mt-2 text-xs text-red-600 border border-red-200 bg-white rounded-lg px-3 py-1.5 hover:bg-red-50 transition-colors" data-pid="${esc(w.payment_id)}" data-email="${esc(w.email)}" data-amount="${w.amount || 0}">환불 처리</button>`
+              : `<div class="mt-2 text-[11px] text-slate-400">${w.payment_status === 'refunded' ? '환불 완료됨' : '처리 대상 아님'}</div>`}
+          </div>
+        </div>
+        <div class="mt-2.5 pt-2.5 border-t ${isPending ? 'border-amber-200' : 'border-slate-100'}">
+          <div class="text-[11px] text-slate-400 mb-0.5">신청 사유</div>
+          <div class="text-xs text-slate-700 whitespace-pre-wrap">${w.reason ? esc(w.reason) : '<span class="text-slate-400">(미기재)</span>'}</div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function renderAnalytics(rows) {
+    const body = document.getElementById('analytics-body');
+    if (!rows.length) { document.getElementById('analytics-empty').classList.remove('hidden'); return; }
+    const sum = (event, label) => rows
+      .filter(r => r.event === event && (label === undefined || r.label === label))
+      .reduce((a, r) => a + (r.c || 0), 0);
+
+    // 페이지뷰 상위
+    const pv = rows.filter(r => r.event === 'pageview').sort((a, b) => b.c - a.c).slice(0, 8);
+    const pvMax = pv.length ? pv[0].c : 0;
+    const pvHtml = pv.map(r => bar(PAGE_NAMES[r.label] || r.label || '(기타)', r.c, pvMax, 'bg-blue-500')).join('') || '<p class="text-xs text-slate-400">데이터 없음</p>';
+
+    // 진단 퍼널: 진단 페이지뷰 → 2·3·4단계 → 완료
+    const diagStart = sum('pageview', 'diagnosis');
+    const f = [
+      ['진단 시작', diagStart],
+      ['2단계', sum('diag_step', '2')],
+      ['3단계', sum('diag_step', '3')],
+      ['4단계', sum('diag_step', '4')],
+      ['완료', sum('diag_complete')],
+    ];
+    const fMax = f[0][1] || 1;
+    const funnelHtml = f.map(([l, v]) => bar(l, v, fMax, 'bg-emerald-500')).join('');
+
+    // 결제 퍼널
+    const payStart = sum('pay_start');
+    const payDone = sum('pay_complete');
+    const payMax = Math.max(payStart, payDone, 1);
+    const payHtml = bar('결제 시작', payStart, payMax, 'bg-violet-500') + bar('결제 완료', payDone, payMax, 'bg-violet-500')
+      + `<p class="text-xs text-slate-400 mt-1">전환율 ${payStart > 0 ? Math.round(payDone / payStart * 100) : 0}%</p>`;
+
+    body.innerHTML = `
+      <div><h3 class="text-sm font-bold text-slate-700 mb-2">페이지 조회 (상위 8)</h3>${pvHtml}</div>
+      <div><h3 class="text-sm font-bold text-slate-700 mb-2">진단 퍼널 (이탈 구간)</h3>${funnelHtml}</div>
+      <div><h3 class="text-sm font-bold text-slate-700 mb-2">결제 전환</h3>${payHtml}</div>`;
+  }
+
+  /* ── ⚡ 운영 상태 ──
+     세 항목의 성격이 다르다는 걸 화면이 그대로 보여 준다:
+       · 솔라피  — 실시간 잔액 조회 가능
+       · Resend  — 우리가 보낸 수를 세서 한도와 대조(잔액 개념이 없음)
+       · Anthropic — **잔액 조회 API가 없다.** 호출 수(비용 대리지표)만 보여 주고 콘솔로 넘긴다.
+     ⚠️ 없는 숫자를 추정해서 채우지 말 것 — 1인 운영에서 틀린 잔액은 없느니만 못하다. */
+  const CONSOLE_LINKS = {
+    sms:       { url: 'https://console.solapi.com', label: '솔라피 콘솔' },
+    email:     { url: 'https://resend.com/emails',  label: 'Resend 대시보드' },
+    anthropic: { url: 'https://console.anthropic.com/settings/billing', label: 'Anthropic Billing' },
+    secrets:   { url: 'https://dash.cloudflare.com', label: 'Cloudflare 대시보드(Workers → 설정 → 변수)' },
+  };
+
+  function opsCard(opts) {
+    const tone = {
+      danger: 'border-red-200 bg-red-50',
+      warn:   'border-amber-200 bg-amber-50',
+      ok:     'border-slate-200 bg-white',
+      muted:  'border-slate-200 bg-slate-50',
+    }[opts.tone] || 'border-slate-200 bg-white';
+    const numTone = { danger: 'text-red-700', warn: 'text-amber-700', ok: 'text-slate-800', muted: 'text-slate-500' }[opts.tone] || 'text-slate-800';
+    return `
+      <div class="border rounded-xl p-4 ${tone}">
+        <div class="flex items-center gap-2 mb-1">
+          <span class="text-sm font-semibold text-slate-700">${opts.title}</span>
+          ${opts.badge ? `<span class="text-[11px] px-2 py-0.5 rounded-full ${opts.badgeClass || 'bg-slate-100 text-slate-600'}">${opts.badge}</span>` : ''}
+        </div>
+        <div class="text-xl font-extrabold ${numTone} mb-0.5" style="word-break:keep-all">${opts.value}</div>
+        <p class="text-xs text-slate-500 leading-relaxed">${opts.note}</p>
+        ${opts.link ? `<a href="${opts.link.url}" target="_blank" rel="noopener" class="inline-block mt-2 text-xs text-blue-700 hover:underline">${opts.link.label} ↗</a>` : ''}
+      </div>`;
+  }
+
+  async function loadOps() {
+    const box = document.getElementById('ops-box');
+    box.innerHTML = '<span class="text-slate-400 text-sm">불러오는 중...</span>';
+    let j;
+    try {
+      const res = await fetch(API_BASE + '/api/admin/ops-status', {
+        headers: { 'Authorization': 'Bearer ' + Auth.getSession().token },
+      });
+      j = await res.json();
+      if (!j.ok) throw new Error(j.error || '조회 실패');
+    } catch (e) {
+      box.innerHTML = '<span class="text-red-600 text-sm">운영 상태를 불러오지 못했습니다.</span>';
+      return;
+    }
+
+    // ① 솔라피 — 실잔액. 문자 1건 18원 기준으로 남은 건수를 함께 보여 준다.
+    let smsCard;
+    if (j.sms && j.sms.error) {
+      smsCard = opsCard({
+        title: '솔라피 SMS 잔액', tone: 'muted', badge: '조회 실패',
+        value: esc(j.sms.error),
+        note: '결제 시 번호 인증에 쓰입니다. 콘솔에서 직접 확인해 주세요.' + (j.sms.detail ? `<br><span class="text-slate-400">${esc(j.sms.detail)}</span>` : ''),
+        link: CONSOLE_LINKS.sms,
+      });
+    } else {
+      // 임계값은 '남은 문자 건수'로 잡는다 — 금액보다 직관적이고, 단가가 바뀌어도 뜻이 유지된다.
+      // 55건(약 1,000원) 미만 = 충전 필요 / 165건(약 3,000원) 미만 = 여유 적음.
+      // 유료 결제 1건당 인증문자 1통이므로, 남은 건수가 곧 받을 수 있는 결제 건수다.
+      const bal = Number(j.sms.balance || 0);
+      const point = Number(j.sms.point || 0);
+      const sends = Math.floor((bal + point) / 18);   // SMS 1건 18원. 포인트도 발송에 쓰인다
+      const tone = sends < 55 ? 'danger' : sends < 165 ? 'warn' : 'ok';
+      smsCard = opsCard({
+        title: '솔라피 SMS 잔액', tone,
+        badge: tone === 'danger' ? '충전 필요' : tone === 'warn' ? '여유 적음' : null,
+        badgeClass: tone === 'danger' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700',
+        value: won(bal) + (point ? ` <span class="text-sm font-normal text-slate-500">+ ${point.toLocaleString('ko-KR')}P</span>` : ''),
+        note: `문자 약 <strong>${sends.toLocaleString('ko-KR')}건</strong> 분량(SMS 18원 기준) — 유료 결제 1건당 인증문자 1통입니다. 소진되면 <strong>결제 시 번호 인증이 중단</strong>됩니다.`,
+        link: CONSOLE_LINKS.sms,
+      });
+    }
+
+    // ② Resend — 잔액 개념이 없어 '오늘 보낸 수 / 일 한도'로 본다.
+    // 🔴 실제로 먼저 걸리는 선은 일 한도(100)가 아니라 '가입 메일 차단선'(signupCap, 기본 60)이다.
+    //    재설정·주문확인 메일 몫을 남기려고 가입만 먼저 끊기 때문 — 그 사실을 화면이 말해 주지 않으면
+    //    운영자는 "67/100인데 왜 가입이 안 되지"에서 멈춘다.
+    const et = j.email.today, lim = j.email.dailyLimit;
+    const cap = j.email.signupCap || 0;
+    const signupBlocked = cap > 0 && et >= cap;
+    const etTone = (et >= lim || signupBlocked) ? 'danger' : et >= lim * 0.7 ? 'warn' : 'ok';
+    const emailCard = opsCard({
+      title: '이메일 발송 (오늘)', tone: etTone,
+      badge: et >= lim ? '한도 도달' : signupBlocked ? '가입 메일 차단 중' : etTone === 'warn' ? '한도 근접' : null,
+      badgeClass: etTone === 'danger' ? 'bg-red-100 text-red-700' : 'bg-amber-100 text-amber-700',
+      value: `${et} / ${lim}통`,
+      note: `이번 달 누적 ${j.email.month}통.`
+        + (cap ? ` <strong>${cap}통을 넘으면 가입 인증메일만 자동으로 끊깁니다</strong> — 비밀번호 재설정·주문확인 메일 몫을 남기기 위한 것입니다.` : '')
+        + (signupBlocked ? ' <strong class="text-red-700">지금 신규 가입이 막혀 있습니다.</strong>' : '')
+        + ` <strong>가입이 인증메일에 의존</strong>하므로 한도가 차면 신규 가입이 막힙니다(넘치면 Pro 전환).`,
+      link: CONSOLE_LINKS.email,
+    });
+
+    // ③ Anthropic — 잔액 조회 API가 없다. 호출 수만 사실대로 보여 준다.
+    const aiCard = opsCard({
+      title: 'AI 검토·대조 호출', tone: 'muted', badge: '잔액 조회 불가',
+      value: `오늘 ${j.ai.today}회 · 이번 달 ${j.ai.month}회`,
+      note: '<strong>남은 크레딧을 조회하는 API가 없습니다.</strong> 호출 수는 비용에 비례하니 참고만 하시고, 잔액은 콘솔에서 확인해 주세요. 소진되면 AI 검토·대조가 중단됩니다.',
+      link: CONSOLE_LINKS.anthropic,
+    });
+
+    // ④ 시크릿 설정 여부 — 빠지면 조용히 기능이 무효가 되는 것들.
+    //    특히 Turnstile은 시크릿이 없으면 검증이 무조건 통과라 자동 가입 방지가 통째로 사라지는데,
+    //    화면 어디에도 표시가 없어 알 방법이 없었다. 값은 서버가 내려보내지 않고 설정 여부만 온다.
+    const SECRET_LABEL = {
+      turnstile: ['자동 가입 방지(Turnstile)', '없으면 캡차가 무조건 통과 — 자동 가입이 열립니다'],
+      resend:    ['메일 발송(Resend)', '없으면 가입 인증·비밀번호 재설정 메일이 나가지 않습니다'],
+      anthropic: ['AI(Anthropic)', '없으면 AI 검토·대조가 동작하지 않습니다'],
+      solapi:    ['SMS(솔라피)', '없으면 결제 시 번호 인증을 못 합니다'],
+      portone:   ['결제(포트원)', '없으면 결제가 동작하지 않습니다'],
+    };
+    const sec = j.secrets || {};
+    const missing = Object.keys(SECRET_LABEL).filter(k => sec[k] === false);
+    const secretCard = opsCard({
+      title: '시크릿 설정',
+      tone: missing.length ? (sec.turnstile === false ? 'danger' : 'warn') : 'ok',
+      badge: missing.length ? `${missing.length}건 미설정` : '전부 설정됨',
+      value: Object.keys(SECRET_LABEL).map(k =>
+        `<span class="inline-flex items-center gap-1 mr-2 text-xs">${sec[k] ? '✅' : '⛔'} ${esc(SECRET_LABEL[k][0])}</span>`).join(''),
+      note: missing.length
+        ? missing.map(k => `<strong>${esc(SECRET_LABEL[k][0])}</strong> — ${esc(SECRET_LABEL[k][1])}`).join('<br>')
+        : '값은 표시하지 않습니다(설정 여부만 확인).',
+      link: CONSOLE_LINKS.secrets,
+    });
+
+    box.innerHTML = `<div class="grid grid-cols-1 md:grid-cols-3 gap-3">${smsCard}${emailCard}${aiCard}${secretCard}</div>
+      <p class="text-[11px] text-slate-400 mt-2">확인 시각: ${fmtDate(j.checkedAt)}</p>`;
+  }
+
+  function render(j) {
+    document.getElementById('loading').classList.add('hidden');
+    document.getElementById('dashboard').classList.remove('hidden');
+    loadOps();   // 운영 상태는 별도 호출(외부 API를 타므로 본 대시보드를 붙잡지 않는다)
+
+    const s = j.stats;
+    document.getElementById('s-users').textContent = s.users;
+    document.getElementById('s-today').textContent = s.todayUsers;
+    document.getElementById('s-paid').textContent = s.paidCount;
+    document.getElementById('s-revenue').textContent = won(s.revenue);
+    document.getElementById('s-ai').textContent = s.aiReviews;
+
+    // 결제
+    const payRows = document.getElementById('pay-rows');
+    if (!j.payments.length) document.getElementById('pay-empty').classList.remove('hidden');
+    payRows.innerHTML = j.payments.map(p => `
+      <tr class="border-b border-slate-50 last:border-0">
+        <td class="py-2 pr-3 text-slate-500 text-xs whitespace-nowrap">${fmtDate(p.created_at)}</td>
+        <td class="py-2 pr-3 text-slate-700">${esc(p.email)}</td>
+        <td class="py-2 pr-3 text-slate-600">${PACKAGE_NAMES[p.package] || esc(p.package)}</td>
+        <td class="py-2 pr-3 text-right font-medium text-slate-800 whitespace-nowrap">${won(p.amount)}</td>
+        <td class="py-2 pr-3">${STATUS_BADGE[p.status] || esc(p.status)}</td>
+        <td class="py-2 text-right whitespace-nowrap">${
+          p.status === 'paid'
+            ? `<button class="js-refund text-xs text-red-600 border border-red-200 rounded-lg px-2.5 py-1 hover:bg-red-50 transition-colors" data-pid="${esc(p.payment_id)}" data-email="${esc(p.email)}" data-amount="${p.amount}">환불</button>`
+            : p.status === 'test'
+            ? `<button class="js-revoke text-xs text-slate-600 border border-slate-200 rounded-lg px-2.5 py-1 hover:bg-slate-50 transition-colors" data-pid="${esc(p.payment_id)}" data-email="${esc(p.email)}">회수</button>`
+            : ''}</td>
+      </tr>`).join('');
+
+    // 청약철회 신청
+    renderWithdrawals(j.withdrawals || []);
+
+    // 익명 분석
+    renderAnalytics(j.analytics || []);
+
+    // 회원
+    const userRows = document.getElementById('user-rows');
+    if (!j.users.length) document.getElementById('user-empty').classList.remove('hidden');
+    userRows.innerHTML = j.users.map(u => `
+      <tr class="border-b border-slate-50 last:border-0">
+        <td class="py-2 pr-3 text-slate-500 text-xs whitespace-nowrap">${fmtDateStr(u.created_at)}</td>
+        <td class="py-2 pr-3 text-slate-700">${esc(u.name)}</td>
+        <td class="py-2 pr-3 text-slate-600">${esc(u.email)}</td>
+        <td class="py-2 text-slate-600 text-xs whitespace-nowrap">${u.phone ? esc(u.phone) : '<span class="text-slate-300">-</span>'}</td>
+      </tr>`).join('');
+  }
+
+  load();
+</script>
+</body>
+</html>

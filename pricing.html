@@ -1,0 +1,745 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>요금제 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="챔로드 셀프진행 패키지 안내 — 개인회생·파산 절차를 단계별로 돕는 유료 패키지와 무료 채무진단.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="챔로드">
+  <meta property="og:image" content="https://chamroad.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="요금제 | 챔로드">
+  <meta property="og:description" content="챔로드 셀프진행 패키지 안내 — 개인회생·파산 절차를 단계별로 돕는 유료 패키지와 무료 채무진단.">
+  <meta property="og:url" content="https://chamroad.com/pricing.html">
+</head>
+<body class="bg-slate-50">
+<div id="header-placeholder"></div>
+
+<section class="bg-blue-700 text-white py-8">
+  <div class="max-w-4xl mx-auto px-4 text-center">
+    <h1 class="text-2xl md:text-3xl font-bold mb-1">요금제</h1>
+    <p class="text-blue-100 text-sm">진단은 무료, 필요한 단계만큼만 결제하세요</p>
+  </div>
+</section>
+
+<div class="max-w-2xl mx-auto px-4 py-8">
+
+  <!-- 판매 개시 전 안내. main.js PAYMENTS_ENABLED가 true가 되면 스크립트가 숨긴다. -->
+  <div id="prelaunch-notice" class="hidden bg-amber-50 border border-amber-200 rounded-xl p-4 mb-6 text-sm text-amber-900">
+    <strong>정식 오픈 준비 중입니다</strong><br>
+    아래 요금제는 오픈 예정 내용이며, <strong>현재는 결제를 받지 않습니다.</strong>
+    무료 채무진단과 각 절차 안내는 지금도 그대로 이용하실 수 있습니다.
+  </div>
+
+  <!-- 탭 switcher -->
+  <div class="flex gap-1 mb-8 bg-slate-100 rounded-xl p-1 max-w-xs mx-auto">
+    <button id="tab-rehab" onclick="switchTab('rehab')"
+      class="flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors">
+      📋 개인회생
+    </button>
+    <button id="tab-bankrupt" onclick="switchTab('bankrupt')"
+      class="flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors">
+      ⚖️ 개인파산
+    </button>
+  </div>
+
+  <!-- ===== 개인회생 콘텐츠 ===== -->
+  <div id="content-rehab">
+
+    <!-- 절차 흐름 아코디언 -->
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm mb-5 overflow-hidden">
+      <button onclick="toggleSteps('rehab-steps', 'rehab-chev')"
+        class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 transition-colors">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-sm font-semibold text-slate-700">📖 개인회생 전체 절차 한눈에 보기</span>
+          <span class="text-xs bg-blue-50 text-blue-500 border border-blue-100 px-2 py-0.5 rounded-full">신청~면책 총 3~6년</span>
+        </div>
+        <span id="rehab-chev" class="text-slate-600 text-xs shrink-0 ml-2">펼치기 ▼</span>
+      </button>
+      <div id="rehab-steps" class="hidden px-5 pb-5">
+        <p class="text-xs text-slate-600 mb-4">패키지로 묶이는 단계는 하나로 모아 보여드려요.</p>
+        <div class="border-l-2 border-slate-100 ml-2 space-y-0">
+
+          <!-- 묶음 1: 패키지 1 (신청 준비 ~ 채권자집회) -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">1</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+              <span class="text-sm font-semibold text-slate-700">신청 준비 ~ 채권자집회</span>
+              <span class="text-xs bg-blue-100 text-blue-700 border border-blue-200 px-1.5 py-0.5 rounded-full font-medium">패키지 1로 전체 지원</span>
+            </div>
+            <ul class="bg-blue-50/60 border border-blue-100 rounded-lg p-3 space-y-1.5 text-xs text-slate-700">
+              <li><span class="font-semibold text-slate-700">신청 준비</span> <span class="text-slate-500">(2~4주)</span> — 신청서·첨부서류 수집, 채권자 목록 및 변제계획안 초안 작성</li>
+              <li><span class="font-semibold text-slate-700">법원 신청 + 금지명령 신청</span> <span class="text-slate-500">(동시 신청 가능)</span> — 법원이 금지명령을 내리면 추심·강제집행 중단</li>
+              <li><span class="font-semibold text-slate-700">개시결정</span> <span class="text-slate-500">(신청 후 약 1개월)</span> — 법원이 회생 절차 공식 개시 승인</li>
+              <li><span class="font-semibold text-slate-700">보정권고</span> <span class="text-slate-500">(개시 후 수시)</span> — 서류 보완 요청 대응 (2회 포함, 평균 1~2회 발생)</li>
+              <li><span class="font-semibold text-slate-700">회생위원 면담 + 채권자집회</span> <span class="text-slate-500">(개시 후 2~5개월)</span> — 변제계획안 검토, 채권자 의견 수렴</li>
+            </ul>
+          </div>
+
+          <!-- 묶음 2: 법원 처리 -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">2</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">변제계획 인가</span>
+              <span class="text-xs text-slate-600">개시 후 4~8개월</span>
+              <span class="text-xs bg-slate-50 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded-full">법원 처리</span>
+            </div>
+            <p class="text-xs text-slate-700">법원 최종 인가 결정. 이후 변제 수행 시작</p>
+          </div>
+
+          <!-- 묶음 3: 패키지 2 (선택) -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">3</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">변제 수행</span>
+              <span class="text-xs text-slate-600">36~60개월</span>
+              <span class="text-xs bg-slate-100 text-slate-600 border border-slate-200 px-1.5 py-0.5 rounded-full">패키지 2 (선택)</span>
+            </div>
+            <p class="text-xs text-slate-700">매월 변제금 납부. 실직·소득 변동 발생 시 변제계획 변경 신청 필요</p>
+          </div>
+
+          <!-- 묶음 4: 완료 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-blue-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">4</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">면책결정</span>
+              <span class="text-xs text-slate-600">변제 완료 후</span>
+              <span class="text-xs bg-green-50 text-green-600 border border-green-100 px-1.5 py-0.5 rounded-full">완료</span>
+            </div>
+            <p class="text-xs text-slate-700">잔여 채무 소멸(일부 채무 제외) — <a href="discharge.html" class="text-blue-700 hover:underline">면책신청은 무료로 안내합니다 →</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: 서류 준비 + 신청·인가 -->
+    <div class="bg-white rounded-2xl border-2 border-blue-500 shadow-md p-5 mb-2">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-blue-100 text-blue-700 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div>
+          <div>
+            <div class="text-xs text-blue-500 font-medium mb-0.5">서류 준비 → 인가 결정 단계 안내</div>
+            <h3 class="font-bold text-slate-800 text-base">회생 완주 패키지</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-700">
+              <li>· 개인회생 전체 서류 체크리스트</li>
+              <li>· 신청서 작성 가이드 &amp; 예시 열람</li>
+              <li>· 서류검토 AI <span class="bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">12회</span></li>
+              <li>· 보정권고 대응 가이드 <span class="bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">2회 포함</span></li>
+              <li>· 회생위원 면담 준비 체크리스트</li>
+              <li>· 채권자집회 대응 가이드</li>
+              <li>· 마이페이지 진행률 저장</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+          <div class="text-xl font-extrabold text-slate-800">149,000<span class="text-sm font-normal">원</span></div>
+          <button onclick="startPayment('회생 완주 패키지', 149000, 'rehab-full')"
+            class="sm:mt-2 block text-center px-4 py-2 bg-blue-50 hover:bg-blue-100 text-blue-700 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            구매하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="text-center text-slate-400 text-xl leading-none my-3">↓</div>
+
+    <!-- STEP 2: 변제기간 (선택) -->
+    <div class="bg-white rounded-2xl border border-dashed border-slate-200 p-5 mb-2">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-50 border-2 border-dashed border-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">2</div>
+          <div>
+            <div class="flex items-center gap-2 mb-0.5">
+              <span class="text-xs text-slate-600 font-medium">변제 기간</span>
+              <span class="text-xs bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">선택 · 3~5년</span>
+            </div>
+            <h3 class="font-bold text-slate-700 text-base">변제기간 관리 패키지</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-700">
+              <li>· 변제계획 변경 신청 가이드</li>
+              <li>· 실직·소득 변동 대처 가이드</li>
+              <li>· 특별면책 신청 안내</li>
+              <li>· 서류검토 AI <span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">8회</span></li>
+            </ul>
+          </div>
+        </div>
+        <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+          <div class="text-xl font-extrabold text-slate-700">29,000<span class="text-sm font-normal">원</span></div>
+          <div class="flex sm:flex-col items-center gap-2 sm:gap-0">
+            <div class="text-xs text-slate-600 sm:mt-0.5">일시불</div>
+            <button onclick="startPayment('변제기간 관리 패키지', 29000, 'maintain')"
+              class="sm:mt-2 block text-center px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+              구매하기
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 보정권고 추가 애드온 -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 mb-6 mt-5">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <div class="text-xs text-amber-600 font-semibold mb-0.5">추가 옵션</div>
+          <h4 class="font-semibold text-slate-700 text-sm">보정권고 추가 대응</h4>
+          <p class="text-xs text-slate-700 mt-1">패키지 1에 포함된 2회 외에 추가 보정권고가 발생한 경우 — 서류검토 AI 8회 포함</p>
+        </div>
+        <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+          <div class="font-bold text-slate-700 text-base">19,000<span class="text-xs font-normal text-slate-700">원/회</span></div>
+          <button onclick="startPayment('보정권고 추가 대응', 19000, 'correction-rehab')"
+            class="sm:mt-1.5 block text-center px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            구매하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-rehab -->
+
+
+  <!-- ===== 개인파산 콘텐츠 ===== -->
+  <div id="content-bankrupt" class="hidden">
+
+    <!-- 절차 흐름 아코디언 -->
+    <div class="bg-white rounded-2xl border border-slate-100 shadow-sm mb-5 overflow-hidden">
+      <button onclick="toggleSteps('bankrupt-steps', 'bankrupt-chev')"
+        class="w-full flex items-center justify-between px-5 py-4 text-left hover:bg-slate-50 transition-colors">
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="text-sm font-semibold text-slate-700">📖 개인파산·면책 전체 절차 한눈에 보기</span>
+          <span class="text-xs bg-slate-100 text-slate-700 border border-slate-200 px-2 py-0.5 rounded-full">신청~면책 통상 6개월~1년</span>
+        </div>
+        <span id="bankrupt-chev" class="text-slate-600 text-xs shrink-0 ml-2">펼치기 ▼</span>
+      </button>
+      <div id="bankrupt-steps" class="hidden px-5 pb-5">
+        <p class="text-xs text-slate-600 mb-4">패키지로 묶이는 단계는 하나로 모아 보여드려요.</p>
+        <div class="border-l-2 border-slate-100 ml-2 space-y-0">
+
+          <!-- 묶음 1: 패키지 1 (신청 준비 ~ 심문기일) -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">1</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+              <span class="text-sm font-semibold text-slate-700">신청 준비 ~ 심문기일</span>
+              <span class="text-xs bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded-full font-medium">패키지 1로 전체 지원</span>
+            </div>
+            <ul class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-1.5 text-xs text-slate-700">
+              <li><span class="font-semibold text-slate-700">신청 준비</span> — 신청서·첨부서류 수집, 채무 목록 및 재산 목록 정리</li>
+              <li><span class="font-semibold text-slate-700">법원 신청</span> <span class="text-slate-500">(파산 + 면책 동시)</span> — 별도 면책신청 불필요</li>
+              <li><span class="font-semibold text-slate-700">보정명령</span> <span class="text-slate-500">(접수 후 수시)</span> — 서류 미비 시 사법보좌관·판사의 보정 명령 대응 (2회 포함)</li>
+              <li><span class="font-semibold text-slate-700">심문기일</span> <span class="text-slate-500">(법원이 필요시 지정 · 생략되는 경우도 있음)</span> — 지정되면 반드시 출석해야 하며, 재판부에 직접 사정을 설명할 수 있음</li>
+            </ul>
+          </div>
+
+          <!-- 묶음 2: 법원 처리 -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">2</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">파산결정</span>
+              <span class="text-xs text-slate-600">심문 후 약 3주</span>
+              <span class="text-xs bg-slate-50 text-slate-700 border border-slate-200 px-1.5 py-0.5 rounded-full">법원 처리</span>
+            </div>
+            <p class="text-xs text-slate-700">파산 선고 + 면책절차 안내문 송달. 채무자는 면책심리 준비</p>
+          </div>
+
+          <!-- 묶음 3: 패키지 1 (면책심리) -->
+          <div class="relative pl-6 pb-5">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">3</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">면책심리</span>
+              <span class="text-xs text-slate-600">파산 후 1~2개월</span>
+              <span class="text-xs bg-slate-200 text-slate-700 border border-slate-300 px-1.5 py-0.5 rounded-full">패키지 1</span>
+            </div>
+            <!-- 제563조는 "의견을 들어야 한다"까지만 정하고 기일 지정을 요구하지 않는다. 종전 문구('의견청취기일 진행')는 실무 운영을 법정 절차처럼 말한 것이라 고쳤다(2026-08-15). -->
+            <p class="text-xs text-slate-700">채권자 이의신청 기간(심문기일부터 30일). 이의가 있으면 법원이 채무자와 이의신청인의 의견을 듣습니다 — <a href="bankruptcy-after.html" class="text-blue-700 hover:underline">자세히</a></p>
+          </div>
+
+          <!-- 묶음 4: 완료 -->
+          <div class="relative pl-6">
+            <div class="absolute -left-[9px] top-1 w-4 h-4 rounded-full bg-slate-500 border-2 border-white flex items-center justify-center text-[8px] font-bold text-white">4</div>
+            <div class="flex flex-wrap items-center gap-1.5 mb-0.5">
+              <span class="text-sm font-semibold text-slate-700">면책결정</span>
+              <span class="text-xs text-slate-600">신청부터 통상 6개월~1년</span>
+              <span class="text-xs bg-green-50 text-green-600 border border-green-100 px-1.5 py-0.5 rounded-full">완료</span>
+            </div>
+            <!-- 「모든 채무 소멸」은 제566조(비면책채권)와 어긋나 고쳤다(2026-08-15). 회생 쪽(위 묶음)은 이미 '일부 채무 제외'로 적혀 있었다. -->
+            <p class="text-xs text-slate-700">잔여 채무 소멸(<strong>세금·벌금·양육비 등 일부 채무 제외</strong> — 제566조). 면책결정이 확정되면 별도 신청 없이 복권되어 자격 제한도 해제됩니다(당연복권) — <a href="bankruptcy-after.html" class="text-blue-700 hover:underline">면책 이후 안내</a></p>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 1: 서류 준비 + 신청·면책 -->
+    <div class="bg-white rounded-2xl border-2 border-slate-400 shadow-md p-5 mb-6">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+        <div class="flex items-start gap-3">
+          <div class="w-8 h-8 rounded-full bg-slate-200 text-slate-600 flex items-center justify-center text-xs font-bold shrink-0 mt-0.5">1</div>
+          <div>
+            <div class="text-xs text-slate-700 font-medium mb-0.5">서류 준비 → 면책 결정 단계 안내</div>
+            <h3 class="font-bold text-slate-800 text-base">파산 완주 패키지</h3>
+            <ul class="mt-2 space-y-1 text-xs text-slate-700">
+              <li>· 개인파산 전체 서류 체크리스트</li>
+              <li>· 신청서 작성 가이드 &amp; 예시 열람</li>
+              <li>· 서류검토 AI <span class="bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded">12회</span></li>
+              <li>· 보정명령 대응 가이드 <span class="bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">2회 포함</span></li>
+              <li>· 심문기일 준비 체크리스트</li>
+              <li>· 면책심리 대응 가이드</li>
+              <li>· 채권자 이의신청 대처 가이드</li>
+            </ul>
+          </div>
+        </div>
+        <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+          <div class="text-xl font-extrabold text-slate-800">49,000<span class="text-sm font-normal">원</span></div>
+          <button onclick="startPayment('파산 완주 패키지', 49000, 'bankrupt-full')"
+            class="sm:mt-2 block text-center px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            구매하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 보정명령 추가 애드온 -->
+    <div class="bg-white border border-slate-200 rounded-2xl p-4 mt-5 mb-2">
+      <div class="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
+        <div>
+          <div class="text-xs text-amber-600 font-semibold mb-0.5">추가 옵션</div>
+          <h4 class="font-semibold text-slate-700 text-sm">보정명령 추가 대응</h4>
+          <p class="text-xs text-slate-700 mt-1">패키지 1에 포함된 2회 외에 추가 보정명령이 발생한 경우 — 서류검토 AI 8회 포함</p>
+        </div>
+        <div class="sm:text-right shrink-0 flex sm:flex-col items-center sm:items-end gap-3 sm:gap-0">
+          <div class="font-bold text-slate-700 text-base">19,000<span class="text-xs font-normal text-slate-700">원/회</span></div>
+          <button onclick="startPayment('보정명령 추가 대응', 19000, 'correction-bankrupt')"
+            class="sm:mt-1.5 block text-center px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-medium transition-colors whitespace-nowrap">
+            구매하기
+          </button>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /content-bankrupt -->
+
+
+</div>
+
+<!-- 환불·청약철회 안내 (전자상거래법 제17조 제6항: 소비자가 쉽게 알 수 있도록 표시) -->
+<div class="max-w-2xl mx-auto px-4 pb-2">
+  <div class="bg-white border border-slate-200 rounded-xl p-4 text-sm text-slate-600">
+    <strong class="text-slate-800">💳 결제·환불 안내</strong>
+    <ul class="list-disc pl-5 mt-2 space-y-1 text-[13px]">
+      <li>유료 패키지는 결제 즉시 이용할 수 있는 <strong>디지털 콘텐츠</strong>입니다.</li>
+      <li><strong>구매 전에 미리 확인하세요.</strong> 각 진행센터의 <strong>첫 단계와 서비스 구성</strong>은 구매하지 않아도 볼 수 있도록 열어 두었습니다. 내용을 확인해 보고 결정해 주세요.</li>
+      <li><strong>이용기간</strong> — 완주 패키지(회생·파산) <strong>24개월</strong>, 변제기간 관리 패키지 <strong>84개월</strong>, 보정 추가 대응 <strong>12개월</strong>입니다. 결제일부터 계산하며, 기간이 지나면 해당 패키지의 콘텐츠와 남은 서류검토 AI 회수를 이용하실 수 없습니다.</li>
+      <li><strong>결제일부터 14일 이내</strong>에 <strong>아직 열지 않은 부분</strong>은 사유와 관계없이 <strong>전액 환불</strong>됩니다. 법이 정한 청약철회 기간(7일)보다 <strong>긴 기간을 약정</strong>한 것입니다.</li>
+      <!-- ⚠️초안(2026-08-18) — 사용자 확정 전. 옛 문구는 "아직 열지 않은 단계"까지 환불을 약속했으나
+           콘텐츠는 단계별 열람 기록이 없어 이행할 수 없었다. 실제 구현과 일치시킨 문안이다.
+           확정 시 terms.html 제6조·시행일·CONSENT_VERSION을 함께 올리고 시행 7일 전 공지할 것. -->
+      <li><strong class="text-amber-700">유료 본문을 한 번이라도 열면 콘텐츠분은 환불되지 않습니다</strong> — 그 시점에 콘텐츠 제공이 개시되기 때문입니다(전자상거래법 제17조 제2항 제5호). 다만 <strong>사용하지 않은 AI 검토 회차는 회차 단가만큼 환불</strong>됩니다(같은 호 단서의 '제공이 개시되지 아니한 부분'). 회차 단가는 아래 「상품 정보 및 거래조건」의 가격 구성표에 있습니다.</li>
+      <li>콘텐츠가 광고와 다르거나 하자가 있으면, 이용을 시작했더라도 공급받은 날부터 3개월 이내에 환불받을 수 있습니다.</li>
+      <li>환불은 <strong>청약철회일부터 3영업일 이내</strong>에 결제수단으로 처리되며, 지연되면 <strong>연 15%</strong>의 지연배상금을 함께 드립니다. <strong>위약금·수수료는 청구하지 않으며</strong>, 이미 보신 콘텐츠를 반환하실 필요도 없습니다.</li>
+      <li>환불(청약철회)은 <strong>마이페이지 &gt; 결제 내역의 [청약철회 신청]</strong> 버튼 또는 <a href="mailto:eslje75@gmail.com" class="text-blue-700 hover:underline">eslje75@gmail.com</a>으로 신청하실 수 있으며, 자세한 내용은 <a href="terms.html" class="text-blue-700 hover:underline">이용약관 제6조</a>를 참고하세요.</li>
+    </ul>
+  </div>
+</div>
+
+<!-- 상품 정보·거래조건 (전자상거래법 제13조 제2항 제2의2호·제7호 + 같은 법 시행령 제20조).
+     제2의2호의 위임 고시「전자상거래 등에서의 상품 등의 정보제공에 관한 고시」별표 품목 (33) 디지털콘텐츠는
+     6항목을 요구한다: ①제작자 또는 공급자 ②이용조건·이용기간 ③상품 제공 방식(CD·다운로드·실시간 스트리밍 등)
+     ④최소 시스템 사양·필수 소프트웨어 ⑤청약철회 또는 계약의 해제·해지에 따른 효과 ⑥소비자 상담 관련 전화번호.
+     ⑤는 위 「결제·환불 안내」가 담당하고, ⑥은 ⚠️사업자등록 시 전화번호를 정해 이 블록에 추가할 것(LAUNCH-CHECKLIST). -->
+<div class="max-w-2xl mx-auto px-4 pb-2">
+  <details class="fold bg-white rounded-2xl shadow-sm border border-slate-100">
+    <summary class="px-5 py-4 flex items-center justify-between gap-2 hover:bg-slate-50 rounded-2xl">
+      <span class="font-bold text-slate-800 text-sm">📦 상품 정보 및 거래조건</span>
+      <span class="fold-shut text-xs text-slate-400 shrink-0">펼치기 ▼</span>
+      <span class="fold-open text-xs text-slate-400 shrink-0">접기 ▲</span>
+    </summary>
+    <div class="px-5 pb-5">
+      <ul class="list-disc pl-5 space-y-1.5 text-[13px] text-slate-600">
+        <li><strong>제작자·공급자</strong> — 챔로드 운영자가 직접 제작하여 공급합니다. 판매자 정보는 <a href="terms.html" class="text-blue-700 hover:underline">이용약관 제11조</a>에 기재되어 있습니다.</li>
+        <!-- 🔴 구성요소별 가격 — 환불 산식의 근거이자 계약 전 고지 의무 대상(전자상거래법 제13조②).
+             전자상거래법 제17조 제2항 제5호 단서상 '제공이 개시되지 아니한 부분'(= 미사용 AI 회차)을
+             돌려주려면 그 부분이 얼마인지 계약 전에 정해져 있어야 한다.
+             ⚠️금액은 api/src/index.js의 PACKAGE_TERMS.aiUnitPrice와 **반드시 일치**해야 한다.
+                서버가 이 표대로 환불액을 계산하므로 어긋나면 고지와 실제가 달라진다. -->
+        <li><strong>가격 구성</strong> — 각 상품은 <strong>절차 안내 콘텐츠</strong>와 <strong>AI 서류검토 회차</strong>로 구성되며, 환불 시 아래 기준으로 나누어 계산합니다.
+          <div class="overflow-x-auto mt-2">
+            <table class="w-full text-[12px] border-collapse">
+              <thead><tr class="text-slate-500 border-b border-slate-200">
+                <th class="text-left py-1 pr-2 font-medium">상품</th><th class="text-right py-1 px-2 font-medium">결제금액</th>
+                <th class="text-right py-1 px-2 font-medium">콘텐츠분</th><th class="text-right py-1 pl-2 font-medium">AI 검토분</th>
+              </tr></thead>
+              <tbody class="text-slate-600">
+                <tr class="border-b border-slate-100"><td class="py-1 pr-2">회생 완주 패키지</td><td class="text-right px-2">149,000원</td><td class="text-right px-2">89,000원</td><td class="text-right pl-2">12회 × 5,000원</td></tr>
+                <tr class="border-b border-slate-100"><td class="py-1 pr-2">파산 완주 패키지</td><td class="text-right px-2">49,000원</td><td class="text-right px-2">25,000원</td><td class="text-right pl-2">12회 × 2,000원</td></tr>
+                <tr class="border-b border-slate-100"><td class="py-1 pr-2">변제기간 관리 패키지</td><td class="text-right px-2">29,000원</td><td class="text-right px-2">17,000원</td><td class="text-right pl-2">8회 × 1,500원</td></tr>
+                <tr><td class="py-1 pr-2">보정 추가 대응</td><td class="text-right px-2">19,000원</td><td class="text-right px-2">11,000원</td><td class="text-right pl-2">8회 × 1,000원</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <span class="block mt-1.5 text-slate-500">회차 단가가 상품마다 다른 것은 서류의 분량·난이도 차이 때문입니다. <strong>사용하지 않은 회차는 위 단가로 환불</strong>되며, 유료 본문을 한 번이라도 열면 콘텐츠분은 환불되지 않습니다.</span>
+        </li>
+        <li><strong>제공 방식</strong> — <strong>웹 브라우저에서 열람하는 방식</strong>입니다. 다운로드·설치 파일이나 CD 등 실물 매체를 보내드리지 않으며, 배송이 없으므로 <strong>배송비도 없습니다</strong>.</li>
+        <li><strong>이용조건</strong> — 결제한 <strong>회원 본인의 계정</strong>으로 로그인해 이용하며, 계정을 다른 사람과 함께 쓰거나 양도할 수 없습니다. 이용기간은 위 「결제·환불 안내」의 기간과 같습니다.</li>
+        <li><strong>이용 환경(최소 사양)</strong> — 인터넷에 연결된 PC·태블릿·스마트폰과 <strong>최신 웹 브라우저</strong>(Chrome·Edge·Safari·삼성 인터넷 등의 최근 버전)가 필요하고, 브라우저의 <strong>자바스크립트가 켜져 있어야</strong> 합니다. <strong>따로 설치하실 프로그램은 없습니다.</strong> 인터넷 연결이 끊긴 상태에서는 이용하실 수 없습니다.</li>
+        <li><strong>추가로 부담하실 비용 없음</strong> — 표시된 결제 금액 외에 수수료·교환·반품 비용을 청구하지 않습니다. 다만 접속에 드는 <strong>데이터·통신 요금</strong>은 이용자가 가입한 통신사 요금제에 따릅니다.</li>
+        <li><strong>판매조건의 제한</strong> — 로그인한 회원, <strong>만 19세 이상</strong>, 결제 전 <strong>휴대폰 번호 인증</strong>을 마친 경우에만 구매하실 수 있습니다. 결제는 <strong>원화</strong>로만 진행되며, 같은 패키지를 다시 구매하시면 남은 이용기간에 이어서 연장되고 서류검토 AI 회수는 합산됩니다.</li>
+        <li><strong>미성년자 계약</strong> — 미성년자가 법정대리인의 동의 없이 결제한 경우, <strong>미성년자 본인 또는 법정대리인이 그 계약을 취소</strong>할 수 있습니다(「전자상거래법」 제13조 제3항, 「민법」 제5조).</li>
+        <li><strong>소비자 상담·분쟁</strong> — <a href="mailto:eslje75@gmail.com" class="text-blue-700 hover:underline">eslje75@gmail.com</a>으로 문의하실 수 있고, 협의가 되지 않으면 소비자상담센터(국번없이 1372)·한국소비자원·전자문서·전자거래분쟁조정위원회를 이용하실 수 있습니다(<a href="terms.html" class="text-blue-700 hover:underline">이용약관 제10조</a>).</li>
+      </ul>
+    </div>
+  </details>
+</div>
+
+<!-- 법률대리 고지 -->
+<div class="max-w-2xl mx-auto px-4 pb-6">
+  <div class="disclaimer-box">
+    <strong>⚠️ 법률대리 아님 고지</strong><br>
+    본 서비스는 법률상담, 법률대리, 사건 수임 또는 결과 보장을 제공하지 않습니다.
+    사용자가 직접 절차를 이해하고 준비할 수 있도록 돕는 정보 제공 및 서류 점검 보조 서비스입니다.
+    구체적인 법률 판단이 필요한 경우 변호사, 법무사 등 전문가 상담을 권장합니다.
+  </div>
+</div>
+
+<!-- 결제 전 휴대폰 번호 인증 모달 — 유료회원 연락 신뢰성 확보(SMS 인증). 미인증 시에만 노출. -->
+<div id="phone-verify-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-4">
+  <div class="bg-white rounded-2xl shadow-xl w-full max-w-sm p-6">
+    <h3 class="font-bold text-slate-800 text-lg mb-1">휴대폰 번호 인증</h3>
+    <p class="text-sm text-slate-500 mb-4">결제 진행 시 문제가 생겼을 때 연락드리기 위해 번호 인증이 한 번 필요합니다. 인증 정보는 연락 목적으로만 사용됩니다.</p>
+    <div class="space-y-2">
+      <div class="flex gap-2">
+        <input id="pv-phone" type="tel" inputmode="numeric" placeholder="010-1234-5678" class="flex-1 border border-slate-200 rounded-lg px-3 py-2.5 text-sm" autocomplete="tel">
+        <button id="pv-send-btn" onclick="pvSend()" class="bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm hover:bg-blue-800 transition-colors shrink-0">인증번호 받기</button>
+      </div>
+      <div id="pv-otp-box" class="hidden">
+        <div class="flex gap-2 items-center">
+          <div class="relative flex-1">
+            <input id="pv-otp" type="text" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 pr-14 text-sm tracking-widest" autocomplete="one-time-code">
+            <!-- 남은 시간은 입력칸 안 오른쪽에. 안내문(pv-msg)과 겹치지 않게 별도 요소로 둔다 -->
+            <span id="pv-timer" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 tabular-nums"></span>
+          </div>
+          <button id="pv-verify-btn" onclick="pvVerify()" class="bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm hover:bg-blue-800 transition-colors shrink-0">확인</button>
+        </div>
+      </div>
+      <p id="pv-msg" class="text-xs hidden"></p>
+    </div>
+    <div class="flex justify-end mt-5">
+      <button onclick="pvCancel()" class="border border-slate-300 px-5 py-2.5 text-slate-700 text-sm hover:bg-slate-50 transition-colors rounded-xl">취소</button>
+    </div>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="toast"></div>
+
+<script src="https://cdn.portone.io/v2/browser-sdk.js"></script>
+<script src="js/main.js"></script>
+<script>
+  initPage('pricing');
+
+  let currentPlan = '';
+  let currentPlanType = 'rehab';
+  let currentPackage = '';
+
+  // 패키지별 구매 후 이동 페이지
+  const PACKAGE_DEST = {
+    'rehab-full':          'rehabilitation.html',
+    'maintain':            'maintenance.html',
+    'correction-rehab':    'supplement.html?type=rehab',
+    'bankrupt-full':       'bankruptcy.html',
+    'correction-bankrupt': 'supplement.html?type=bankrupt',
+  };
+
+  function toggleSteps(bodyId, chevId) {
+    const body = document.getElementById(bodyId);
+    const chev = document.getElementById(chevId);
+    const isHidden = body.classList.toggle('hidden');
+    chev.textContent = isHidden ? '펼치기 ▼' : '접기 ▲';
+  }
+
+  function switchTab(type) {
+    currentPlanType = type;
+    const isRehab = type === 'rehab';
+    document.getElementById('content-rehab').classList.toggle('hidden', !isRehab);
+    document.getElementById('content-bankrupt').classList.toggle('hidden', isRehab);
+
+    const tabRehab    = document.getElementById('tab-rehab');
+    const tabBankrupt = document.getElementById('tab-bankrupt');
+    const activeClass   = 'bg-white shadow-sm';
+    const activeColor   = isRehab ? 'text-blue-700' : 'text-slate-700';
+    const inactiveColor = 'text-slate-500 hover:text-slate-700';
+
+    if (isRehab) {
+      tabRehab.className    = `flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${activeClass} text-blue-700`;
+      tabBankrupt.className = `flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${inactiveColor}`;
+    } else {
+      tabBankrupt.className = `flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${activeClass} text-slate-700`;
+      tabRehab.className    = `flex-1 py-2.5 rounded-lg text-sm font-semibold transition-colors ${inactiveColor}`;
+    }
+  }
+
+  // URL 파라미터로 탭 초기화 (result.html에서 진입 시 자동 선택)
+  const params     = new URLSearchParams(window.location.search);
+  const defaultTab = params.get('type') === 'bankrupt' ? 'bankrupt' : 'rehab';
+  switchTab(defaultTab);
+
+  // 판매 개시 전 표시. 광고와 실제가 어긋나지 않도록 버튼 라벨까지 함께 바꾼다
+  // (전자상거래법 제13조⑤ 표시·광고와 이행의 일치). 플래그 하나로 원복된다.
+  if (typeof paymentsOpen === 'function' && !paymentsOpen()) {
+    document.getElementById('prelaunch-notice').classList.remove('hidden');
+    document.querySelectorAll('button[onclick^="startPayment"]').forEach(btn => {
+      btn.textContent = '정식 오픈 준비 중';
+      btn.classList.add('opacity-60', 'cursor-not-allowed');
+      btn.setAttribute('aria-disabled', 'true');
+    });
+  }
+
+  // 구매 전 범위 확인 — 진단 점수로 절차를 추천하거나 구매를 막지 않는다.
+  // 내부 점수는 법정요건 전체를 확인하지 못하므로 상품 선택에 적용하면 개인별 법률판단처럼 보이고,
+  // 잘못된 오구매 방지 안내가 될 수 있다. 이용자가 양 절차의 공식 요건을 직접 확인하도록 한다.
+  function passesPurchaseGuards(pkg) {
+    const procedure = ['rehab-full', 'maintain', 'correction-rehab'].includes(pkg) ? '개인회생' : '개인파산·면책';
+    return confirm(
+      `${procedure} 절차안내 상품입니다.\n\n` +
+      '이 상품은 신청 가능성·면책 여부·유리한 절차를 판정하지 않습니다. 무료 진단 점수와 무관하게, 법원 공식 안내의 요건과 본인의 사건 상태를 직접 확인하셨나요?'
+    );
+  }
+
+  let _payBusy = false;
+  // 결제 전 고지용 이용기간(개월). 서버 api/src/index.js의 PACKAGE_TERMS와 반드시 일치해야 한다 —
+  // 어긋나면 고지한 기간과 실제 만료가 달라져 전자상거래법 제13조② 위반이 된다.
+  const PACKAGE_TERM_MONTHS = {
+    'rehab-full': 24, 'bankrupt-full': 24, 'maintain': 84,
+    'correction-rehab': 12, 'correction-bankrupt': 12,
+  };
+  // 서류검토 AI 회수도 판매조건 제한이라 계약 전 고지 대상이다(전상법 시행령 제20조 2호).
+  // 서버 PACKAGE_TERMS.aiQuota와 일치해야 한다.
+  const PACKAGE_AI_QUOTA = {
+    'rehab-full': 12, 'bankrupt-full': 12, 'maintain': 8,
+    'correction-rehab': 8, 'correction-bankrupt': 8,
+  };
+  // AI 검토 회차 단가 — 미사용 회차 환불액의 기준.
+  // 🔴 서버 api/src/index.js의 PACKAGE_TERMS.aiUnitPrice와 **반드시 같아야 한다.**
+  //    어긋나면 결제 전 고지한 금액과 실제 환불액이 달라진다(전자상거래법 제13조② 위반).
+  //    같은 표가 위 「상품 정보 및 거래조건」의 가격 구성표에도 있다 — 셋을 함께 고칠 것.
+  const PACKAGE_AI_UNIT_PRICE = {
+    'rehab-full': 5000, 'bankrupt-full': 2000, 'maintain': 1500,
+    'correction-rehab': 1000, 'correction-bankrupt': 1000,
+  };
+
+  // ── 결제 전 휴대폰 인증 ─────────────────────────────────────────
+  // 이미 인증돼 있으면 그 번호를 즉시 반환. 미인증이면 모달을 띄워 인증을 마치게 하고,
+  // 성공 시 인증된 번호(문자열)를, 취소/닫기 시 null을 resolve 한다.
+  let _pvResolve = null;
+  function pvMsg(text, tone) {
+    const el = document.getElementById('pv-msg');
+    if (!text) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    el.className = 'text-xs ' + (tone === 'err' ? 'text-red-500' : tone === 'ok' ? 'text-green-600' : 'text-slate-500');
+    el.textContent = text;
+  }
+  async function ensurePhoneVerified() {
+    // 서버에서 최신 인증 상태 확인
+    const me = await Auth.me();
+    if (me.ok && me.user && me.user.phoneVerified) return me.user.phone || '';
+    // 미인증 → 모달로 인증 진행
+    return new Promise((resolve) => {
+      _pvResolve = resolve;
+      document.getElementById('pv-phone').value = (me.ok && me.user && me.user.phone) ? me.user.phone.replace(/\D/g, '') : '';
+      document.getElementById('pv-otp').value = '';
+      document.getElementById('pv-otp-box').classList.add('hidden');
+      document.getElementById('pv-send-btn').textContent = '인증번호 받기';
+      pvMsg('', '');
+      document.getElementById('phone-verify-modal').classList.remove('hidden');
+      document.getElementById('pv-phone').focus();
+    });
+  }
+  function pvClose(result) {
+    pvStopTimer();   // 모달을 닫으면 카운트다운도 멈춘다(취소·완료 공통)
+    document.getElementById('phone-verify-modal').classList.add('hidden');
+    const r = _pvResolve; _pvResolve = null;
+    if (r) r(result);
+  }
+  function pvCancel() { pvClose(null); }
+
+  // 인증번호 유효시간 카운트다운 — 서버 OTP_TTL과 같은 값을 응답에서 받아 쓴다.
+  // 0이 되면 서버도 거절하므로 입력을 막고 재발송으로 유도한다.
+  let _pvTimerId = null;
+  function pvStopTimer() {
+    if (_pvTimerId) { clearInterval(_pvTimerId); _pvTimerId = null; }
+    const t = document.getElementById('pv-timer');
+    if (t) t.textContent = '';
+  }
+  function pvStartTimer(sec) {
+    pvStopTimer();
+    let left = Math.max(0, parseInt(sec, 10) || 0);
+    const el = document.getElementById('pv-timer');
+    const tick = () => {
+      if (left <= 0) {
+        pvStopTimer();
+        document.getElementById('pv-otp').disabled = true;
+        document.getElementById('pv-verify-btn').disabled = true;
+        pvMsg('인증번호가 만료되었습니다. [재발송]을 눌러 새 번호를 받아주세요.', 'err');
+        return;
+      }
+      el.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+      el.classList.toggle('text-red-500', left <= 30);
+      el.classList.toggle('text-slate-400', left > 30);
+      left--;
+    };
+    document.getElementById('pv-otp').disabled = false;
+    document.getElementById('pv-verify-btn').disabled = false;
+    tick();
+    _pvTimerId = setInterval(tick, 1000);
+  }
+
+  let _pvBusy = false;
+  async function pvSend() {
+    if (_pvBusy) return;
+    const phone = document.getElementById('pv-phone').value.replace(/\D/g, '');
+    if (!/^01\d{7,9}$/.test(phone)) { pvMsg('올바른 휴대폰 번호를 입력해주세요. (예: 010-1234-5678)', 'err'); return; }
+    const btn = document.getElementById('pv-send-btn');
+    _pvBusy = true; btn.disabled = true;
+    pvMsg('인증번호를 보내는 중…', '');
+    const r = await Auth.sendPhoneCode(phone);
+    _pvBusy = false; btn.disabled = false;
+    if (!r.ok) { pvMsg(r.error || '인증번호 발송에 실패했습니다.', 'err'); return; }
+    document.getElementById('pv-otp-box').classList.remove('hidden');
+    document.getElementById('pv-otp').focus();
+    btn.textContent = '재발송';
+    pvMsg('인증번호를 문자로 보냈습니다.', 'ok');
+    pvStartTimer(r.expiresIn || 180);   // 서버가 알려준 유효시간으로 카운트다운
+  }
+  async function pvVerify() {
+    if (_pvBusy) return;
+    const code = document.getElementById('pv-otp').value.replace(/\D/g, '');
+    if (!code) { pvMsg('인증번호를 입력해주세요.', 'err'); return; }
+    const btn = document.getElementById('pv-verify-btn');
+    _pvBusy = true; btn.disabled = true;
+    const r = await Auth.verifyPhoneCode(code);
+    _pvBusy = false; btn.disabled = false;
+    if (!r.ok) { pvMsg(r.error || '인증에 실패했습니다.', 'err'); return; }
+    pvClose(r.phone || '');   // 인증 완료 → 결제 계속
+  }
+
+  async function startPayment(plan, price, pkg) {
+    if (_payBusy) return;
+
+    // 판매 개시 전 — 결제 진입 자체를 막는다. 근거·해제 조건은 main.js PAYMENTS_ENABLED 주석 참조.
+    // (로컬에서는 열리지만, 서버가 관리자 외에는 503으로 막는다 — main.js paymentsOpen 참조)
+    if (typeof paymentsOpen === 'function' && !paymentsOpen()) {
+      alert('정식 오픈 준비 중입니다.\n\n현재는 결제를 받지 않고 있습니다. 무료 진단과 각 안내 페이지는 그대로 이용하실 수 있습니다.\n\n오픈 일정 문의: eslje75@gmail.com');
+      return;
+    }
+
+    if (!passesPurchaseGuards(pkg)) return;
+
+    // 결제는 로그인 후 — 결제 내역이 계정에 귀속돼야 함
+    if (!Auth.isLoggedIn()) {
+      if (confirm('결제는 로그인 후 진행할 수 있습니다. 로그인 화면으로 이동할까요?')) {
+        location.href = 'login.html?next=' + encodeURIComponent(location.href);
+      }
+      return;
+    }
+
+    // 결제 전 거래조건·환불 안내 고지 (전자상거래법 제13조② 거래조건 고지).
+    const consent = confirm(
+      plan + ' · ' + price.toLocaleString() + '원\n\n' +
+      '이 상품은 결제 즉시 이용할 수 있는 디지털 콘텐츠입니다.\n\n' +
+      '· 이용기간: ' + (PACKAGE_TERM_MONTHS[pkg] || 24) + '개월 (결제일 기준)\n' +
+      '  기간이 지나면 콘텐츠와 남은 서류검토 AI 회수를 이용할 수 없습니다.\n' +
+      '· 서류검토 AI: ' + (PACKAGE_AI_QUOTA[pkg] || 12) + '회 (이용기간 내 사용, 1일 최대 10회)\n' +
+      '· 결제일부터 14일 이내, 아직 이용하지 않았다면\n' +
+      '  사유와 관계없이 전액 환불됩니다(법정 7일보다 긴 기간을 약정).\n' +
+      '· 유료 본문을 여는 순간 콘텐츠 제공이 개시되어\n' +
+      '  콘텐츠분은 환불되지 않습니다(전자상거래법 제17조 제2항 제5호).\n' +
+      '  다만 사용하지 않은 AI 검토 회차는 회차 단가만큼 환불됩니다.\n' +
+      '  (회차 단가: ' + (PACKAGE_AI_UNIT_PRICE[pkg] || 0).toLocaleString() + '원 — 상품 정보의 가격 구성표 참조)\n' +
+      '· 구매 전 미리보기로 첫 단계를 확인하실 수 있습니다.\n' +
+      '· 광고와 다르거나 하자가 있으면 3개월 이내 환불받을 수 있습니다.\n' +
+      '· 환불은 eslje75@gmail.com으로 요청하시면 처리됩니다.\n\n' +
+      '결제를 진행하시겠습니까?'
+    );
+    if (!consent) return;
+
+    // 만 19세 이상 자기신고 — 미성년 결제 방지(성인 '인증'이 아니라 자기신고. 이 서비스는 청소년유해매체 아님).
+    // 아울러 전자상거래법 제13조 제3항의 미성년자 취소권 고지를 이 자리에서 한다 — 같은 항은 "미성년자와
+    // 계약을 체결할 때" 미성년자 본인에게 고지하도록 정하므로, 약관에만 적어 두는 것으로는 이행되지 않는다.
+    // 자기신고를 받더라도 실제 미성년자가 통과할 수 있어, 고지를 함께 띄우는 것이 그 경우에도 남는다.
+    if (!confirm('본인은 만 19세 이상이며, 위 거래조건에 동의하고 결제를 진행합니다.\n\n'
+      + '확인을 누르면 만 19세 이상임에 동의하는 것으로 봅니다.\n\n'
+      + '※ 미성년자가 법정대리인의 동의 없이 결제한 경우에는, 미성년자 본인 또는\n'
+      + '   법정대리인이 그 계약을 취소할 수 있습니다.')) return;
+
+    // 유료회원 연락 신뢰성 — 휴대폰 번호 인증. 이미 인증돼 있으면 그 번호를 쓰고, 미인증이면 인증 모달을 띄운다.
+    const buyerPhone = await ensurePhoneVerified();
+    if (buyerPhone === null) return;   // 취소 = 결제 중단
+
+    _payBusy = true;
+    try {
+      // 1) 서버에 주문 생성 요청 — 금액·주문번호는 서버가 확정(위변조 방지)
+      const prep = await fetch(API_BASE + '/api/payment/prepare', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getSession().token },
+        body: JSON.stringify({ package: pkg }),
+      }).then(r => r.json());
+      if (!prep.ok) { showToast(prep.error || '결제 준비에 실패했습니다.', 'warn'); return; }
+
+      if (typeof track === 'function') track('pay_start', pkg);   // 결제창 호출(익명)
+
+      // 2) 포트원 결제창 호출
+      const _u = Auth.getCurrentUser() || {};
+      const payRes = await PortOne.requestPayment({
+        storeId: prep.storeId,
+        channelKey: prep.channelKey,
+        paymentId: prep.paymentId,
+        orderName: prep.orderName,
+        totalAmount: prep.amount,
+        currency: 'CURRENCY_KRW',
+        payMethod: 'CARD',
+        customer: {
+          fullName: _u.name || undefined,
+          email: _u.email || undefined,
+          phoneNumber: buyerPhone || undefined,
+        },
+      });
+      if (payRes.code !== undefined) {
+        // 사용자가 창을 닫았거나 결제 실패 — 사유를 그대로 안내
+        showToast(payRes.message || '결제가 취소되었거나 완료되지 않았습니다.', 'warn');
+        return;
+      }
+
+      // 3) 서버 검증(금액·상태) 후 패키지 부여
+      const done = await fetch(API_BASE + '/api/payment/complete', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + Auth.getSession().token },
+        body: JSON.stringify({ paymentId: prep.paymentId }),
+      }).then(r => r.json());
+      if (!done.ok) { showToast(done.error || '결제 확인에 실패했습니다.', 'warn'); return; }
+
+      // (인증된 번호는 인증 시점에 서버가 이미 저장함 — 별도 저장 불필요)
+      // 서버가 부여한 plan 데이터를 로컬에 반영(즉시 UI 반영)
+      const g = done.granted || {};
+      Object.entries(g).forEach(([k, v]) => Storage.save(k, v));
+
+      if (typeof track === 'function') track('pay_complete', pkg);   // 결제 완료(익명)
+      showToast(plan + ' 결제가 완료되었습니다.', 'success');
+      const dest = PACKAGE_DEST[pkg] || (currentPlanType === 'bankrupt' ? 'bankruptcy.html' : 'rehabilitation.html');
+      setTimeout(() => { window.location.href = dest; }, 1200);
+    } catch (e) {
+      showToast('결제 처리 중 오류가 발생했습니다. 잠시 후 다시 시도해주세요.', 'warn');
+    } finally {
+      _payBusy = false;
+    }
+  }
+</script>
+</body>
+</html>

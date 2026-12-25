@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>보정 대응 센터 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="개인회생 보정권고·개인파산 보정명령을 받았을 때 확인부터 제출까지 대응 절차를 안내합니다.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="챔로드">
+  <meta property="og:image" content="https://chamroad.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="보정 대응 센터 | 챔로드">
+  <meta property="og:description" content="개인회생 보정권고·개인파산 보정명령을 받았을 때 확인부터 제출까지 대응 절차를 안내합니다.">
+  <meta property="og:url" content="https://chamroad.com/supplement.html">
+</head>
+<body class="bg-slate-50">
+<div id="header-placeholder"></div>
+
+<section class="bg-blue-700 text-white py-8">
+  <div class="max-w-4xl mx-auto px-4">
+    <h1 class="text-2xl md:text-3xl font-bold mb-1">보정 대응 센터</h1>
+    <p id="hero-sub" class="text-blue-200 text-sm">법원에서 받은 보정 요구를 확인하고, 기한 내 제출까지 단계별로 준비하세요.</p>
+  </div>
+</section>
+
+<div class="max-w-4xl mx-auto px-4 py-8">
+
+  <!-- 이용 안내 -->
+  <div class="bg-blue-50 border border-blue-100 rounded-2xl p-5 mb-6">
+    <h3 class="font-bold text-slate-800 text-sm mb-1">보정은 흔한 절차입니다</h3>
+    <p id="intro-text" class="text-xs text-slate-600 leading-relaxed"></p>
+  </div>
+
+  <!-- 서류·AI 검토 바로가기 -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <h3 class="font-bold text-slate-800 mb-0.5 text-sm">📌 보정 대응 지원 도구</h3>
+    <p class="text-xs text-slate-500 mb-3">요구 자료의 발급처 확인과 작성한 초안 점검까지 함께 이용하세요. 보정서·소명서·사용내역표 예시는 바로 아래에 있습니다.</p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <a href="documents.html" class="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition-colors card-hover">
+        <span class="text-2xl">📁</span>
+        <div>
+          <div class="font-semibold text-slate-800 text-sm">서류 체크센터</div>
+          <div class="text-xs text-slate-400">서류별 발급처·공식 사이트 링크</div>
+        </div>
+      </a>
+      <a href="ai-review.html" class="flex items-center gap-3 bg-white p-4 rounded-xl border border-slate-200 hover:border-blue-300 transition-colors card-hover">
+        <span class="text-2xl">🤖</span>
+        <div>
+          <div class="font-semibold text-slate-800 text-sm">AI 서류 검토</div>
+          <div class="text-xs text-slate-400">작성한 보정서 초안 참고 검토</div>
+        </div>
+      </a>
+    </div>
+  </div>
+
+  <!-- 실전 작성예시 라이브러리 -->
+  <div id="example-library" class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <h3 class="font-bold text-slate-800 mb-0.5">실전 작성예시</h3>
+    <p id="library-sub" class="text-xs text-slate-500 mb-3"></p>
+    <div id="doc-example-buttons" class="flex flex-wrap gap-2"></div>
+    <p class="text-[11px] text-slate-400 mt-3 leading-relaxed">※ 가상 사례입니다. 실제 작성 시에는 보정서에 적힌 요구 문구와 본인의 실제 상황을 기준으로 하세요.</p>
+  </div>
+
+  <!-- 전체 진행률 -->
+  <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5 mb-6">
+    <div class="flex items-center justify-between mb-2">
+      <span class="font-semibold text-slate-700 text-sm">대응 진행률</span>
+      <span id="supp-pct" class="text-blue-700 font-bold text-sm">0%</span>
+    </div>
+    <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden">
+      <div id="supp-bar" class="progress-bar h-full bg-blue-600 rounded-full" style="width:0%"></div>
+    </div>
+    <p class="text-xs text-slate-400 mt-2">각 항목의 <strong>자세히</strong> 버튼을 누르면 구체적인 방법을 확인할 수 있습니다.</p>
+  </div>
+
+  <!-- 단계별 체크리스트 -->
+  <div id="steps-container" class="space-y-4"></div>
+
+  <div class="disclaimer-box mt-6">
+    <strong>⚠️ 참고용 안내</strong><br>
+    본 서비스는 법률상담이 아닙니다. 모든 안내는 참고용이며 최종 판단은 법원 결정 및 전문가 검토에 따라 달라질 수 있습니다.
+    구체적인 법률 판단이 필요한 경우 변호사, 법무사, 대한법률구조공단 등 전문가 상담을 권장합니다.
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="toast"></div>
+
+<!-- 상세안내 모달 -->
+<div id="example-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4" style="display:none!important">
+  <div class="bg-white rounded-2xl max-w-2xl w-full max-h-[85vh] overflow-y-auto p-6 shadow-2xl">
+    <div class="flex items-center justify-between mb-4">
+      <h3 id="modal-title" class="font-bold text-slate-800 text-lg"></h3>
+      <button onclick="closeModal()" class="text-slate-400 hover:text-slate-600 text-2xl leading-none">×</button>
+    </div>
+    <div id="modal-content" class="text-sm text-slate-600 leading-relaxed whitespace-pre-line bg-slate-50 p-4 rounded-xl border border-slate-200"></div>
+    <button onclick="closeModal()" class="mt-4 w-full py-2.5 bg-blue-700 text-white rounded-lg text-sm font-medium hover:bg-blue-800 transition-colors">닫기</button>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  initPage('supplement');
+
+  // ?type=rehab(개인회생·보정권고) | bankrupt(개인파산·보정명령)
+  // 파라미터가 없으면 구매한 패키지 기준으로 기본 유형 결정
+  const params = new URLSearchParams(window.location.search);
+  const PKG = Storage.load('plan_package');
+  const PKG_DEFAULT = (PKG === 'bankrupt-full' || PKG === 'correction-bankrupt') ? 'bankrupt' : 'rehab';
+  const typeParam = params.get('type');
+  const TYPE = typeParam === 'bankrupt' ? 'bankrupt' : (typeParam === 'rehab' ? 'rehab' : PKG_DEFAULT);
+  // 유료 게이트 — 완주 패키지(보정 2회 포함) 또는 보정 추가 대응 구매자만.
+  requirePackage(
+    TYPE === 'bankrupt' ? ['bankrupt-full', 'correction-bankrupt'] : ['rehab-full', 'correction-rehab'],
+    TYPE === 'bankrupt' ? '파산 보정 대응' : '회생 보정 대응'
+  );
+  const TERM   = TYPE === 'bankrupt' ? '보정명령' : '보정권고';
+  const PROC   = TYPE === 'bankrupt' ? '개인파산' : '개인회생';
+  const CHECK_KEY = 'supplement_checks_' + TYPE;
+
+  const TERM_OBJ = TYPE === 'bankrupt' ? `${TERM}을` : `${TERM}를`; // 조사 처리
+  const TERM_TOPIC = TYPE === 'bankrupt' ? `${TERM}은` : `${TERM}는`; // 조사 처리
+  document.getElementById('hero-sub').textContent =
+    `${PROC} ${TERM_OBJ} 받았을 때, 확인부터 기한 내 제출까지 단계별로 준비하세요.`;
+  document.getElementById('intro-text').innerHTML =
+    `${TERM_TOPIC} 법원이 서류 보완이나 추가 자료를 요구하는 통지로, ${PROC} 절차에서 흔하게 발생합니다. ` +
+    `당황하지 말고 <strong>요구 항목과 기한</strong>을 먼저 확인한 뒤 아래 단계를 따라 준비하세요. ` +
+    `기한을 넘기면 신청이 기각될 수 있으므로 기한 관리가 가장 중요합니다.`;
+  document.getElementById('library-sub').innerHTML = TYPE === 'bankrupt'
+    ? '가상 인물 <strong class="text-slate-700">박○수 님(개인파산 신청 후 보정명령 수령)</strong>의 사례로, 보정서·소명서가 실제로 어떤 모습인지 보여드립니다.'
+    : '가상 인물 <strong class="text-slate-700">김○민 님(개인회생 신청 후 보정권고 수령)</strong>의 사례로, 보정서·소명서가 실제로 어떤 모습인지 보여드립니다.';
+
+  const MUST_STYLE = {
+    '필수': 'bg-rose-50 text-rose-600 border border-rose-100',
+    '해당 시 필수': 'bg-amber-50 text-amber-700 border border-amber-100',
+    '권장': 'bg-blue-50 text-blue-700 border border-blue-100',
+  };
+
+  // 첫 단계는 구매 전 미리보기로 공개하고, 이후 상세·서식 예시는 Worker에서만 받는다.
+  const SUPP_STEPS_FREE = TYPE === 'bankrupt' ? [
+  {
+    "title": "1단계 · 보정명령 내용 확인",
+    "items": [
+      {
+        "id": "s1-1",
+        "text": "보정명령서 원문 확인",
+        "hint": "대법원 전자소송 또는 우편으로 수령",
+        "must": "필수",
+        "guide": "전자소송 사건은 송달문서함과 송달내역을, 서면 사건은 사건기록상 송달장소의 우편과 실제 송달내역을 확인하세요. 서면이 반드시 주민등록상 주소로만 오는 것은 아니며, 송달장소가 바뀌면 즉시 법원에 신고하세요.\n전자소송 화면이나 사건기록에서 송달일자를 확인해 적으세요. 전자송달 문서를 열지 않아도 등재 사실 통지일부터 1주가 지나면 송달된 것으로 볼 수 있습니다. 제출기한은 문서에 적힌 특정 날짜 또는 ‘송달일부터 ○일’ 같은 계산방식을 그대로 따르세요. 기간으로 정한 경우에는 특별한 정함이 없으면 송달 당일을 세지 않지만, 문서 기재와 담당 재판부 안내를 최종 확인하세요.",
+        "links": [
+          {
+            "label": "전자소송",
+            "url": "https://ecfs.scourt.go.kr"
+          }
+        ]
+      },
+      {
+        "id": "s1-2",
+        "text": "요구 항목을 하나씩 목록으로 정리",
+        "hint": "항목별로 나눠 적으면 누락 방지",
+        "must": "필수",
+        "guide": "요구 문구를 그대로 옮겨 번호를 붙이세요. \"1. ◇◇저축은행 대출금 사용처 소명, 2. 최근 3개월 급여 입금내역 제출\" 식으로 정리하면 빠뜨리지 않고, 보정서도 이 번호 순서대로 쓰면 됩니다.",
+        "ex": {
+          "title": "요구 항목 정리 예시",
+          "content": "[받은 요구 문구를 번호로 정리]\n\n요구 1. ◇◇저축은행 대출금 7,000,000원의 사용처를 소명할 것\n → 준비: 사용내역표 + 이체확인증·영수증\n\n요구 2. 최근 3개월 급여 입금내역을 제출할 것\n → 준비: 급여 입금 통장 거래내역서 (은행 발급)\n\n요구 3. 부채증명서 기준일 갱신\n → 준비: ○○은행 부채증명서 재발급\n\n※ 각 요구 옆에 \"무엇을 준비할지\"까지 함께 적으면 2단계가 쉬워집니다."
+        }
+      },
+      {
+        "id": "s1-3",
+        "text": "제출 기한 확인 및 달력에 표시",
+        "hint": "보정명령서에 적힌 기한 기준 — 기한 초과 시 기각될 수 있음",
+        "must": "필수",
+        "guide": "보정명령서에 적힌 제출기한과 기산점을 그대로 달력에 표시하세요. 사건마다 다르므로 ‘통상 1~2주’를 기준으로 다시 계산하지 말고, 휴대폰에는 실제 지정기한 며칠 전 알림을 설정하세요.\n기한 내 준비가 어렵다면 원래 기한이 지나기 전에 담당 재판부에 확인하고, 사건번호·필요한 연장기간·구체적 사유를 적은 보정기간연장신청서를 제출한 뒤 연장 허가 여부와 새 기한을 확인하세요. 전화 문의나 신청서 제출만으로 연장되었다고 단정하지 마세요. 법정 기재·첨부사항에 관한 보정요구에 정당한 사유 없이 응하지 않으면 파산신청이 기각될 수 있으므로, 전부 준비하지 못했더라도 확보한 자료와 미제출 사유·확보 노력을 기한 내 알리고 재판부에 확인하세요."
+      },
+      {
+        "id": "s1-4",
+        "text": "이해되지 않는 요구 항목 확인",
+        "hint": "법원 민원실 또는 전문가에게 문의",
+        "must": "권장",
+        "guide": "요구 취지를 잘못 짚으면 보정을 다시 받게 됩니다. 담당 재판부에 전화로 문의할 때는 사건번호를 준비하고, 무엇을 소명하라는 것인지(어느 금액? 어느 기간? 사용처?)를 확인해 메모해 두세요."
+      }
+    ],
+    "example": {
+      "title": "보정명령 확인 예시",
+      "content": "[보정명령서에서 확인할 것]\n\n① 사건번호\n   이후 모든 서류에 기재해야 합니다.\n\n② 요구 항목\n   예: \"○○ 채권자 채무잔액증명서 제출 요망\"\n   예: \"최근 1년 소득 관련 소명자료 제출 요망\"\n\n③ 제출 기한\n   보정명령서에 적힌 날짜와 기산점을 그대로 확인합니다.\n   준비가 어렵다면 원래 기한 전에 보정기간연장신청서를 제출하고\n   담당 재판부에서 연장 허가 여부와 새 기한을 확인합니다.\n   법정 기재·첨부사항에 관한 보정요구를 정당한 사유 없이 방치하면\n   파산신청이 기각될 수 있습니다.\n\n④ 제출 방법\n   전자소송으로 접수했다면 전자소송으로,\n   서면 접수했다면 법원 접수창구로 제출하는 것이 일반적입니다."
+    }
+  }
+] : [
+  {
+    "title": "1단계 · 보정권고 내용 확인",
+    "items": [
+      {
+        "id": "s1-1",
+        "text": "보정권고서 원문 확인",
+        "hint": "대법원 전자소송 또는 우편으로 수령",
+        "must": "필수",
+        "guide": "전자소송 사건은 송달문서함과 송달내역을, 서면 사건은 사건기록상 송달장소의 우편과 실제 송달내역을 확인하세요. 서면이 반드시 주민등록상 주소로만 오는 것은 아니며, 송달장소가 바뀌면 즉시 법원에 신고하세요.\n전자소송 화면이나 사건기록에서 송달일자를 확인해 적으세요. 전자송달 문서를 열지 않아도 등재 사실 통지일부터 1주가 지나면 송달된 것으로 볼 수 있습니다. 제출기한은 문서에 적힌 특정 날짜 또는 ‘송달일부터 ○일’ 같은 계산방식을 그대로 따르세요. 기간으로 정한 경우에는 특별한 정함이 없으면 송달 당일을 세지 않지만, 문서 기재와 담당 재판부 안내를 최종 확인하세요.",
+        "links": [
+          {
+            "label": "전자소송",
+            "url": "https://ecfs.scourt.go.kr"
+          }
+        ]
+      },
+      {
+        "id": "s1-2",
+        "text": "요구 항목을 하나씩 목록으로 정리",
+        "hint": "항목별로 나눠 적으면 누락 방지",
+        "must": "필수",
+        "guide": "요구 문구를 그대로 옮겨 번호를 붙이세요. \"1. ◇◇저축은행 대출금 사용처 소명, 2. 최근 3개월 급여 입금내역 제출\" 식으로 정리하면 빠뜨리지 않고, 보정서도 이 번호 순서대로 쓰면 됩니다.",
+        "ex": {
+          "title": "요구 항목 정리 예시",
+          "content": "[받은 요구 문구를 번호로 정리]\n\n요구 1. ◇◇저축은행 대출금 7,000,000원의 사용처를 소명할 것\n → 준비: 사용내역표 + 이체확인증·영수증\n\n요구 2. 최근 3개월 급여 입금내역을 제출할 것\n → 준비: 급여 입금 통장 거래내역서 (은행 발급)\n\n요구 3. 부채증명서 기준일 갱신\n → 준비: ○○은행 부채증명서 재발급\n\n※ 각 요구 옆에 \"무엇을 준비할지\"까지 함께 적으면 2단계가 쉬워집니다."
+        }
+      },
+      {
+        "id": "s1-3",
+        "text": "제출 기한 확인 및 달력에 표시",
+        "hint": "보정권고서에 적힌 기한 기준 — 기한 초과 시 기각될 수 있음",
+        "must": "필수",
+        "guide": "보정권고서에 적힌 제출기한과 기산점을 그대로 달력에 표시하세요. 사건마다 다르므로 ‘통상 1~2주’를 기준으로 다시 계산하지 말고, 휴대폰에는 실제 지정기한 며칠 전 알림을 설정하세요.\n기한 내 준비가 어렵다면 원래 기한이 지나기 전에 담당 재판부 또는 회생위원에게 확인하고, 사건번호·필요한 연장기간·구체적 사유를 적은 보정기간연장신청서를 제출한 뒤 연장 허가 여부와 새 기한을 확인하세요. 전화 문의나 신청서 제출만으로 연장되었다고 단정하지 마세요. 법 제589조 제2항 서류를 내지 않거나 법원이 정한 제출기한을 지키지 않으면 개시 전에는 신청이 기각될 수 있고, 개시 후 인가 전에는 절차가 폐지될 수 있으므로 확보한 자료와 미제출 사유·확보 노력을 기한 내 알리고 재판부 또는 회생위원에게 확인하세요."
+      },
+      {
+        "id": "s1-4",
+        "text": "이해되지 않는 요구 항목 확인",
+        "hint": "법원 민원실 또는 전문가에게 문의",
+        "must": "권장",
+        "guide": "요구 취지를 잘못 짚으면 보정을 다시 받게 됩니다. 담당 재판부에 전화로 문의할 때는 사건번호를 준비하고, 무엇을 소명하라는 것인지(어느 금액? 어느 기간? 사용처?)를 확인해 메모해 두세요."
+      }
+    ],
+    "example": {
+      "title": "보정권고 확인 예시",
+      "content": "[보정권고서에서 확인할 것]\n\n① 사건번호\n   이후 모든 서류에 기재해야 합니다.\n\n② 요구 항목\n   예: \"○○ 채권자 채무잔액증명서 제출 요망\"\n   예: \"최근 1년 소득 관련 소명자료 제출 요망\"\n\n③ 제출 기한\n   보정권고서에 적힌 날짜와 기산점을 그대로 확인합니다.\n   준비가 어렵다면 원래 기한 전에 보정기간연장신청서를 제출하고\n   담당 재판부 또는 회생위원에게 연장 허가 여부와 새 기한을 확인합니다.\n   법 제589조 제2항 서류 미제출이나 법원 지정기한 미준수는\n   개시 전 신청 기각 또는 개시 후 인가 전 절차 폐지 사유가 될 수 있습니다.\n\n④ 제출 방법\n   전자소송으로 접수했다면 전자소송으로,\n   서면 접수했다면 법원 접수창구로 제출하는 것이 일반적입니다."
+    }
+  }
+];
+  const SUPP_STEPS_SKELETON = TYPE === 'bankrupt' ? [
+  {
+    "title": "2단계 · 요구 자료 준비",
+    "ids": [
+      "s2-1",
+      "s2-2",
+      "s2-3",
+      "s2-4"
+    ]
+  },
+  {
+    "title": "3단계 · 보정서 작성·제출",
+    "ids": [
+      "s3-1",
+      "s3-2",
+      "s3-3",
+      "s3-4",
+      "s3-5"
+    ]
+  }
+] : [
+  {
+    "title": "2단계 · 요구 자료 준비",
+    "ids": [
+      "s2-1",
+      "s2-2",
+      "s2-3",
+      "s2-4"
+    ]
+  },
+  {
+    "title": "3단계 · 보정서 작성·제출",
+    "ids": [
+      "s3-1",
+      "s3-2",
+      "s3-3",
+      "s3-4",
+      "s3-5"
+    ]
+  }
+];
+  const PAID_CONTENT_TYPE = TYPE === 'bankrupt' ? 'supplement-bankrupt' : 'supplement-rehab';
+  const lockedStep = (step) => ({
+    title: step.title,
+    locked: true,
+    example: null,
+    items: step.ids.map(id => ({ id })),
+  });
+
+  let SUPP_STEPS = SUPP_STEPS_FREE.concat(SUPP_STEPS_SKELETON.map(lockedStep));
+  let DOC_EXAMPLES = [];
+  let paidState = 'none';          // none · loading · ok · error
+  let paidOpenAuthorized = false;  // 사전 고지를 확인한 뒤에만 서버 본문을 요청한다
+  let paidPromise = null;
+
+  async function loadPaidContent() {
+    if (paidState === 'ok') return true;
+    if (!paidOpenAuthorized) return false;
+    if (paidPromise) return paidPromise;
+    if (typeof Auth === 'undefined' || !Auth.isLoggedIn()) return false;
+
+    paidState = 'loading';
+    paidPromise = (async () => {
+      try {
+        const res = await fetch(API_BASE + '/api/content/open', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': 'Bearer ' + Auth.getSession().token,
+          },
+          body: JSON.stringify({
+            type: PAID_CONTENT_TYPE,
+            consent: true,
+            consentVersion: 'content-open-v1',
+          }),
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok || !Array.isArray(data.steps)) {
+          throw new Error(data.error || 'bad response');
+        }
+        SUPP_STEPS = SUPP_STEPS_FREE.concat(data.steps);
+        DOC_EXAMPLES = Array.isArray(data.docExamples) ? data.docExamples : [];
+        paidState = 'ok';
+        return true;
+      } catch (error) {
+        paidState = 'error';
+        return false;
+      } finally {
+        paidPromise = null;
+      }
+    })();
+    return paidPromise;
+  }
+
+  async function openPaidContent() {
+    if (paidState === 'ok') return true;
+    if (isPreview()) return false;
+    if (!paidOpenAuthorized) {
+      if (!(await confirmContentOpen())) return false;
+      paidOpenAuthorized = true;
+    }
+    return loadPaidContent();
+  }
+
+  async function openPaidContentAndRender() {
+    await openPaidContent();
+    renderSteps();
+    renderExampleButtons();
+  }
+
+  async function retryPaidContent() {
+    paidState = 'none';
+    renderSteps();
+    renderExampleButtons();
+    await openPaidContent();
+    renderSteps();
+    renderExampleButtons();
+  }
+
+  function contentStateCard() {
+    if (paidState === 'error') {
+      return `<div class="bg-white rounded-2xl shadow-sm border border-red-200 p-6 text-center">
+        <p class="text-sm text-slate-700 font-medium mb-1">내용을 불러오지 못했습니다</p>
+        <p class="text-xs text-slate-500 mb-4">일시적인 연결 문제일 수 있습니다. 이용권은 그대로 있으니 다시 시도해 주세요.</p>
+        <button onclick="retryPaidContent()" class="bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-blue-800 transition-colors">다시 시도</button>
+      </div>`;
+    }
+    if (paidState === 'loading') {
+      return `<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 text-center">
+        <p class="text-sm text-slate-500">내용을 불러오는 중입니다…</p>
+      </div>`;
+    }
+    return `<div class="bg-white rounded-2xl shadow-sm border border-blue-200 p-6 text-center">
+      <p class="text-sm text-slate-700 font-medium mb-1">구매한 유료 내용을 열 수 있습니다</p>
+      <p class="text-xs text-slate-500 mb-4">버튼을 누르면 환불 제한 안내를 먼저 확인한 뒤 서버에서 내용을 불러옵니다. 페이지 방문만으로는 제공이 시작되지 않습니다.</p>
+      <button onclick="openPaidContentAndRender()" class="bg-blue-700 text-white px-5 py-2.5 rounded-xl font-medium text-sm hover:bg-blue-800 transition-colors">안내 확인 후 내용 열기</button>
+    </div>`;
+  }
+
+  function renderExampleButtons() {
+    // 미리보기에서는 서식 예시 라이브러리를 잠근다. DOM 구조는 그대로 두고 버튼만 비운다.
+    const lib = document.getElementById('example-library');
+    lib.querySelectorAll('.preview-lock').forEach(n => n.remove());
+    if (isPreview()) {
+      document.getElementById('doc-example-buttons').innerHTML = '';
+      lib.appendChild(previewLockCard('서식 예시는 완주 패키지 또는 보정 추가 대응 전용입니다'));
+      return;
+    }
+    if (paidState !== 'ok') {
+      document.getElementById('doc-example-buttons').innerHTML = contentStateCard();
+      return;
+    }
+    document.getElementById('doc-example-buttons').innerHTML = DOC_EXAMPLES.map((d, i) => `
+      <button onclick="showDocExample(${i})" class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-700 hover:border-blue-300 hover:bg-blue-50 transition-colors">
+        <span>${d.icon}</span><span class="font-medium">${d.name}</span>
+      </button>`).join('');
+  }
+
+  function itemDetailHtml(item) {
+    const links = (item.links || []).map(l =>
+      `<a href="${l.url}"${l.url.startsWith('http') ? ' target="_blank" rel="noopener"' : ''} class="inline-flex items-center gap-1 text-[11px] text-blue-700 bg-white border border-blue-200 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">${l.label} ${l.url.startsWith('http') ? '↗' : '→'}</a>`).join(' ');
+    const exBtn = item.ex
+      ? `<button onclick="showExample('${encodeURIComponent(item.ex.title)}','${encodeURIComponent(item.ex.content)}')" class="text-[11px] text-blue-700 bg-white border border-blue-200 px-2 py-1 rounded-lg hover:bg-blue-50 transition-colors">📝 이 항목 작성예시</button>`
+      : '';
+    return `
+      <div id="detail-${item.id}" class="hidden ml-7 mr-1 mb-2 bg-slate-50 border border-slate-100 rounded-xl p-3.5">
+        <span class="inline-block text-[11px] font-semibold px-2 py-0.5 rounded-full mb-1.5 ${MUST_STYLE[item.must] || MUST_STYLE['권장']}">${item.must || '권장'}</span>
+        <p class="text-xs text-slate-600 leading-relaxed">${item.guide.replace(/\n/g, '<br>')}</p>
+        ${(links || exBtn) ? `<div class="flex flex-wrap gap-1.5 mt-2.5">${links} ${exBtn}</div>` : ''}
+      </div>`;
+  }
+
+  // 필수가 아닌 항목은 상황에 따라 '해당없음' 처리 가능
+  function isOptional(item) { return (item.must || '권장') !== '필수'; }
+
+  function stateOf(saved, item) {
+    const v = saved[item.id];
+    if (v === true) return 'done';
+    if (v === 'na' && isOptional(item)) return 'na';
+    return '';
+  }
+
+  function itemRowHtml(item, state) {
+    const checked = state === 'done';
+    const na = state === 'na';
+    const naBtn = isOptional(item) ? `
+      <button onclick="toggleNA('${item.id}')" id="nabtn-${item.id}"
+        class="shrink-0 text-xs px-2.5 py-1 rounded-lg border transition-colors whitespace-nowrap mt-0.5 ${na ? 'bg-slate-200 text-slate-600 border-slate-300 font-semibold' : 'text-slate-500 border-slate-200 hover:bg-slate-50'}">해당없음</button>` : '';
+    return `
+      <div class="py-1">
+        <div class="checklist-item flex items-start gap-3 py-2 ${checked ? 'completed' : ''} ${na ? 'na' : ''}" id="wrap-${item.id}">
+          <input type="checkbox" id="${item.id}" ${checked ? 'checked' : ''} ${na ? 'disabled' : ''}
+            onchange="toggleCheck('${item.id}')"
+            class="mt-0.5 w-4 h-4 accent-blue-700 flex-shrink-0 cursor-pointer ${na ? 'opacity-40' : ''}">
+          <label for="${item.id}" class="cursor-pointer flex-1 min-w-0">
+            <span class="item-name text-sm font-medium text-slate-700">${item.text}</span>
+            ${na ? '<span class="inline-block ml-1 text-[11px] font-semibold text-slate-500 bg-slate-100 border border-slate-200 px-1.5 py-0.5 rounded-full align-middle">해당없음 처리</span>' : ''}
+            <span class="block text-xs text-slate-400 mt-0.5">${item.hint}</span>
+          </label>
+          ${naBtn}
+          <button onclick="toggleDetail('${item.id}')" id="dbtn-${item.id}"
+            class="shrink-0 text-xs text-blue-700 border border-blue-200 px-2.5 py-1 rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap mt-0.5">자세히</button>
+        </div>
+        ${itemDetailHtml(item)}
+      </div>`;
+  }
+
+  // 진행률: 필수는 체크만, 선택 항목은 체크 또는 '해당없음'이면 처리 완료로 카운트
+  function countProgress(saved) {
+    let total = 0, done = 0;
+    SUPP_STEPS.forEach(s => s.items.forEach(item => {
+      total++;
+      const st = stateOf(saved, item);
+      if (st === 'done' || st === 'na') done++;
+    }));
+    return { total, done };
+  }
+
+  function renderSteps() {
+    const saved = Storage.load(CHECK_KEY) || {};
+    // 자동 페이지 진입이나 게이트 해제만으로 유료 본문을 요청하지 않는다.
+    const steps = !isPreview() && paidState !== 'ok' ? SUPP_STEPS_FREE : SUPP_STEPS;
+    let html = steps.map(step => {
+      if (step.locked) {
+        return `<div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-5">
+          <h3 class="font-bold text-slate-800">${step.title}</h3>
+        </div>`;
+      }
+      const items = step.items.map(item => itemRowHtml(item, stateOf(saved, item))).join('');
+
+      return `
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+          <div class="flex items-center justify-between p-5 border-b border-slate-100">
+            <h3 class="font-bold text-slate-800">${step.title}</h3>
+            <button onclick="showExample('${encodeURIComponent(step.example.title)}','${encodeURIComponent(step.example.content)}')"
+              class="text-xs text-blue-700 border border-blue-200 px-3 py-1.5 rounded-lg hover:bg-blue-50 transition-colors whitespace-nowrap ml-2">
+              상세안내
+            </button>
+          </div>
+          <div class="px-5 py-3 divide-y divide-slate-50">${items}</div>
+        </div>`;
+    }).join('');
+
+    if (!isPreview() && paidState !== 'ok') html += contentStateCard();
+
+    document.getElementById('steps-container').innerHTML = html;
+    // 미리보기(미구매): 첫 항목만 열어 두고 나머지를 잠근다 — main.js requirePackage 주석 참조
+    lockSection(document.getElementById('steps-container'), 1, '나머지 항목은 완주 패키지 또는 보정 추가 대응 전용입니다');
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+  }
+
+  function toggleDetail(id) {
+    const panel = document.getElementById('detail-' + id);
+    const btn = document.getElementById('dbtn-' + id);
+    const nowHidden = panel.classList.toggle('hidden');
+    if (btn) btn.textContent = nowHidden ? '자세히' : '접기';
+  }
+
+  function toggleCheck(id) {
+    const saved = Storage.load(CHECK_KEY) || {};
+    const el = document.getElementById(id);
+    if (el.checked) saved[id] = true; else delete saved[id];
+    if (!Storage.save(CHECK_KEY, saved)) { el.checked = !el.checked; return; }
+    const wrap = document.getElementById('wrap-' + id);
+    if (wrap) wrap.classList.toggle('completed', el.checked);
+
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+    if (el.checked) showToast('항목을 완료했습니다.', 'success');
+  }
+
+  // '해당없음' 토글 — 체크 또는 해당없음이면 처리 완료로 진행률에 반영
+  function toggleNA(id) {
+    const saved = Storage.load(CHECK_KEY) || {};
+    const isNA = saved[id] === 'na';
+    if (isNA) { delete saved[id]; } else { saved[id] = 'na'; }
+    if (!Storage.save(CHECK_KEY, saved)) return;
+    const item = SUPP_STEPS.flatMap(s => s.items).find(i => i.id === id);
+    if (item) {
+      const row = document.getElementById('wrap-' + id).parentElement;
+      row.outerHTML = itemRowHtml(item, stateOf(saved, item));
+    }
+    const { total, done } = countProgress(saved);
+    updateProgress(done, total);
+    if (!isNA) showToast('해당없음으로 표시했습니다.', 'info');
+  }
+
+  function updateProgress(done, total) {
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    document.getElementById('supp-bar').style.width = pct + '%';
+    document.getElementById('supp-pct').textContent = pct + '% (' + done + '/' + total + ')';
+  }
+
+  function showExample(title, content) {
+    document.getElementById('modal-title').textContent = decodeURIComponent(title);
+    const box = document.getElementById('modal-content');
+    box.classList.add('whitespace-pre-line');
+    box.textContent = decodeURIComponent(content);
+    document.getElementById('example-modal').style.removeProperty('display');
+  }
+
+  async function showDocExample(i) {
+    // 서식 작성예시 열람 = 제공 개시(환불 기준). 처음이면 사전 고지 후 동의를 받는다.
+    if (paidState !== 'ok' && !(await openPaidContent())) {
+      renderSteps();
+      renderExampleButtons();
+      return;
+    }
+    const d = DOC_EXAMPLES[i];
+    if (!d) return;
+    document.getElementById('modal-title').textContent = d.name + ' — 작성예시';
+    const box = document.getElementById('modal-content');
+    box.classList.remove('whitespace-pre-line');
+    box.innerHTML = d.html;
+    document.getElementById('example-modal').style.removeProperty('display');
+  }
+
+  function closeModal() {
+    document.getElementById('example-modal').style.setProperty('display', 'none', 'important');
+  }
+
+  renderSteps();
+  renderExampleButtons();
+  initTempSave(() => countProgress(Storage.load(CHECK_KEY) || {}));
+
+  // 구매 판정은 서버 응답 뒤에 확정된다 — 바뀌면 다시 그린다(미리보기 ↔ 전체)
+  document.addEventListener('chamroad:gate', () => {
+    if (isPreview()) {
+      SUPP_STEPS = SUPP_STEPS_FREE.concat(SUPP_STEPS_SKELETON.map(lockedStep));
+      DOC_EXAMPLES = [];
+      paidState = 'none';
+      paidOpenAuthorized = false;
+    }
+    renderSteps();
+    renderExampleButtons();
+  });
+</script>
+</body>
+</html>

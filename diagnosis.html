@@ -1,0 +1,577 @@
+﻿<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>채무진단 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="description" content="4단계 입력을 통해 개인회생·파산의 법정요건과 추가 확인사항, 기준중위소득 60% 숫자 참고를 확인해 보세요.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="챔로드">
+  <meta property="og:image" content="https://chamroad.com/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:title" content="무료 채무진단 | 챔로드">
+  <meta property="og:description" content="4단계 입력을 통해 개인회생·파산의 법정요건과 추가 확인사항, 기준중위소득 60% 숫자 참고를 확인해 보세요.">
+  <meta property="og:url" content="https://chamroad.com/diagnosis.html">
+</head>
+<body class="bg-slate-50">
+
+<div id="header-placeholder"></div>
+
+<!-- 상단 안내 -->
+<section class="bg-blue-700 text-white py-8">
+  <div class="max-w-3xl mx-auto px-4 text-center">
+    <h1 class="text-2xl md:text-3xl font-bold mb-2">무료 채무 진단</h1>
+    <p class="text-blue-100 text-sm">입력값에서 개인회생·파산의 법정요건과 추가 확인사항을 정리합니다. 법률판단이나 절차 추천은 하지 않습니다.</p>
+  </div>
+</section>
+
+<!-- 진행 표시 -->
+<div class="bg-white border-b border-slate-200 no-print">
+  <div class="max-w-3xl mx-auto px-4 py-4">
+    <div class="flex items-start">
+      <div class="flex flex-col items-center flex-shrink-0">
+        <div id="dot-1" class="step-dot active">1</div>
+        <span class="step-label text-xs text-slate-400 mt-1.5 text-center">채무현황</span>
+      </div>
+      <div id="line-1" class="step-line pending" style="margin-top:16px"></div>
+      <div class="flex flex-col items-center flex-shrink-0">
+        <div id="dot-2" class="step-dot pending">2</div>
+        <span class="step-label text-xs text-slate-400 mt-1.5 text-center">연체·법적현황</span>
+      </div>
+      <div id="line-2" class="step-line pending" style="margin-top:16px"></div>
+      <div class="flex flex-col items-center flex-shrink-0">
+        <div id="dot-3" class="step-dot pending">3</div>
+        <span class="step-label text-xs text-slate-400 mt-1.5 text-center">소득·가구</span>
+      </div>
+      <div id="line-3" class="step-line pending" style="margin-top:16px"></div>
+      <div class="flex flex-col items-center flex-shrink-0">
+        <div id="dot-4" class="step-dot pending">4</div>
+        <span class="step-label text-xs text-slate-400 mt-1.5 text-center">재산·기타</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="max-w-3xl mx-auto px-4 py-8">
+
+  <!-- ══ STEP 1: 채무현황 ══ -->
+  <div id="step-1" class="form-step active">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+      <h2 class="text-xl font-bold text-slate-800 mb-1">1단계 · 채무 현황</h2>
+      <p class="text-slate-400 text-sm mb-6">보유한 채무의 종류와 규모를 입력해 주세요.</p>
+
+      <div class="space-y-6">
+
+        <!-- 무담보 채무 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+            무담보(신용) 채무 총액 <span class="text-red-500">*</span>
+          </label>
+          <div class="relative max-w-xs">
+            <input id="unsecured-debt" type="text" inputmode="numeric" placeholder="예: 50,000,000"
+              oninput="formatInput(this)"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm pr-10 text-right">
+            <span class="absolute right-3 top-2.5 text-slate-400 text-sm">원</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">신용대출·카드론·사채 등 담보 없는 채무 합산 (없으면 0 입력)</p>
+        </div>
+
+        <!-- 담보 채무 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">담보 채무 총액</label>
+          <div class="relative max-w-xs">
+            <input id="secured-debt" type="text" inputmode="numeric" placeholder="예: 200,000,000"
+              oninput="formatInput(this)"
+              class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm pr-10 text-right">
+            <span class="absolute right-3 top-2.5 text-slate-400 text-sm">원</span>
+          </div>
+          <p class="text-sm text-slate-500 mt-1">주택담보대출·전세자금대출 등 (없으면 0 입력)</p>
+        </div>
+
+        <!-- 채권자 수 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+            총 채권자(금융사) 수 <span class="text-red-500">*</span>
+          </label>
+          <input id="creditor-count" type="text" inputmode="numeric" placeholder="예: 3"
+            class="w-20 border border-slate-200 rounded-lg px-3 py-2.5 text-sm">
+        </div>
+
+        <!-- 최근 1년 신규 대출 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+            최근 1년 이내에 새로 받은 대출이 있나요? <span class="text-red-500">*</span>
+          </label>
+          <p class="text-[13px] text-slate-500 font-medium mb-2">최근 대출 자체가 곧 기각·면책불허가 사유가 되는 것은 아닙니다. 대출 당시 지급불능 인식, 설명 내용, 상환의사와 사용처 등 법정요건과 관련 사실을 확인할 수 있어 시점과 사용처를 사실대로 정리해야 합니다.</p>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm transition-colors">
+              <input type="radio" name="recent-loan" value="within-3m" class="accent-blue-700"> 3개월 이내
+            </label>
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm transition-colors">
+              <input type="radio" name="recent-loan" value="within-1y" class="accent-blue-700"> 3개월~1년 사이
+            </label>
+            <label class="flex items-center gap-2.5 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm transition-colors">
+              <input type="radio" name="recent-loan" value="none" class="accent-blue-700"> 없음
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 2: 연체·법적 현황 ══ -->
+  <div id="step-2" class="form-step">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+      <h2 class="text-xl font-bold text-slate-800 mb-1">2단계 · 연체·법적 현황</h2>
+      <p class="text-slate-400 text-sm mb-6">연체 기간과 법적 조치 여부는 각 절차에서 확인할 사실과 긴급 조치를 파악하는 자료입니다.</p>
+
+      <div class="space-y-6">
+
+        <!-- 현재 연체 여부 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">
+            현재 연체 중이신가요? <span class="text-red-500">*</span>
+          </label>
+          <div class="flex gap-3">
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="is-delinquent" value="yes" onchange="toggleArrearsFields(true)" class="accent-blue-700">
+              예, 연체 중입니다
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="is-delinquent" value="no" onchange="toggleArrearsFields(false)" class="accent-blue-700">
+              아니오 (연체 없음)
+            </label>
+          </div>
+        </div>
+
+        <!-- 연체 세부 (조건부 표시) -->
+        <div id="arrears-details" class="hidden space-y-4 pl-1 border-l-4 border-amber-300">
+          <div class="pl-4">
+            <label class="block text-sm font-medium text-slate-700 mb-2">
+              연체 기간 <span class="text-red-500">*</span>
+            </label>
+            <select id="arrears-period" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm bg-white">
+              <option value="">선택해 주세요</option>
+              <option value="1">1개월 미만</option>
+              <option value="2">1개월 이상 ~ 3개월 미만</option>
+              <option value="5">3개월 이상 ~ 6개월 미만</option>
+              <option value="9">6개월 이상 ~ 1년 미만</option>
+              <option value="18">1년 이상</option>
+            </select>
+            <p class="text-sm text-slate-500 mt-1">가장 오래된 연체 기준</p>
+          </div>
+        </div>
+
+        <!-- 법적 조치 (연체 중일 때만 표시) -->
+        <div id="legal-action-section" class="hidden">
+          <label class="block text-sm font-medium text-slate-700 mb-2">
+            현재 법적 조치를 받고 있나요?
+            <span class="text-slate-400 font-normal ml-1">(복수 선택 가능)</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="seizure" onchange="uncheckLegalNone(this)" class="accent-blue-700"> 압류·추심
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="provisional" onchange="uncheckLegalNone(this)" class="accent-blue-700"> 가압류
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="order" onchange="uncheckLegalNone(this)" class="accent-blue-700"> 지급명령
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="lawsuit" onchange="uncheckLegalNone(this)" class="accent-blue-700"> 소송 진행 중
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="auction" onchange="uncheckLegalNone(this)" class="accent-blue-700"> 경매 진행 중
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="legal-action" value="none" id="legal-none" onchange="toggleLegalNone(this)" class="accent-blue-700"> 해당 없음
+            </label>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 3: 소득·가구 ══ -->
+  <div id="step-3" class="form-step">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+      <h2 class="text-xl font-bold text-slate-800 mb-1">3단계 · 소득·가구</h2>
+      <p class="text-slate-400 text-sm mb-6">계속적 소득 여부와 실제 부양관계를 확인할 기본 정보를 입력해 주세요.</p>
+
+      <div class="space-y-6">
+
+        <!-- 소득 유무 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">
+            현재 소득이 있으신가요? <span class="text-red-500">*</span>
+          </label>
+          <div class="flex gap-3">
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="has-income" value="yes" onchange="toggleIncomeFields(true)" class="accent-blue-700">
+              예, 있습니다
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="has-income" value="no" onchange="toggleIncomeFields(false)" class="accent-blue-700">
+              아니오 (소득 없음)
+            </label>
+          </div>
+        </div>
+
+        <!-- 소득 세부 (조건부 표시) -->
+        <div id="income-details" class="hidden space-y-4 pl-1 border-l-4 border-blue-300">
+          <div class="pl-4">
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">
+              소득 유형 <span class="text-red-500">*</span>
+            </label>
+            <select id="income-type" class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm bg-white">
+              <option value="">선택해 주세요</option>
+              <option value="employed_insured">4대보험 가입 근로자 (정규직·계약직)</option>
+              <option value="employed_uninsured">4대보험 미적용 근로 (편의점·식당 파트타임, 일용직 등)</option>
+              <option value="freelance">프리랜서·특수고용 (배달·학습지·유튜버 등, 3.3% 원천징수)</option>
+              <option value="self">사업소득 (자영업·개인사업자)</option>
+              <option value="pension">연금·공적급여 (국민연금·기초수급·장애연금 등)</option>
+            </select>
+          </div>
+          <div class="pl-4">
+            <label class="block text-sm font-medium text-slate-700 mb-1.5">
+              최근 1년 <strong>월 평균</strong> 소득 (세후) <span class="text-red-500">*</span>
+            </label>
+            <div class="relative max-w-xs">
+              <input id="monthly-income" type="text" inputmode="numeric" placeholder="예: 2,500,000"
+                oninput="formatInput(this)"
+                class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm pr-10 text-right">
+              <span class="absolute right-3 top-2.5 text-slate-400 text-sm">원</span>
+            </div>
+            <p class="text-sm text-slate-500 mt-1">세후 실수령액 기준 · 최근 1년 합산 ÷ 12 (상여금·수당 포함, 원 단위)</p>
+            <p class="text-xs text-amber-600 mt-0.5">※ 최근 1년 내 이직·업종 변경이 있었다면 변동 이후 기간의 평균을 입력하세요</p>
+          </div>
+        </div>
+
+        <!-- 부양가족 수 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+            부양가족 수 <span class="text-red-500">*</span>
+          </label>
+          <input id="dependents" type="text" inputmode="numeric" placeholder="0"
+            class="w-20 border border-slate-200 rounded-lg px-3 py-2.5 text-sm">
+          <p class="text-sm text-slate-500 mt-1">본인 제외 (배우자·자녀·부모 등 실제 부양 중인 가족 수)</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- ══ STEP 4: 재산·기타 ══ -->
+  <div id="step-4" class="form-step">
+    <div class="bg-white rounded-2xl shadow-sm border border-slate-100 p-6 md:p-8">
+      <h2 class="text-xl font-bold text-slate-800 mb-1">4단계 · 재산·기타</h2>
+      <p class="text-slate-400 text-sm mb-6">보유 재산과 추가 정보를 입력해 주세요. 어림값도 괜찮습니다.</p>
+
+      <div class="space-y-6">
+
+        <!-- 보유 재산 현황 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-3">
+            보유 재산 현황
+            <span class="text-slate-400 font-normal ml-1">(없으면 0)</span>
+          </label>
+          <div class="space-y-3">
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-slate-600 w-24 shrink-0">예금·현금</span>
+              <div class="relative flex-1">
+                <input id="cash-assets" type="text" inputmode="numeric" placeholder="예: 500,000"
+                  oninput="formatInput(this)"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm pr-10 text-right">
+                <span class="absolute right-3 top-2 text-slate-400 text-sm">원</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-slate-600 w-24 shrink-0">부동산 (시가)</span>
+              <div class="relative flex-1">
+                <input id="property-value" type="text" inputmode="numeric" placeholder="예: 200,000,000"
+                  oninput="formatInput(this)"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm pr-10 text-right">
+                <span class="absolute right-3 top-2 text-slate-400 text-sm">원</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-slate-600 w-24 shrink-0">차량 (시세)</span>
+              <div class="relative flex-1">
+                <input id="car-value" type="text" inputmode="numeric" placeholder="예: 10,000,000"
+                  oninput="formatInput(this)"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm pr-10 text-right">
+                <span class="absolute right-3 top-2 text-slate-400 text-sm">원</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-slate-600 w-24 shrink-0">임차보증금</span>
+              <div class="relative flex-1">
+                <input id="deposit-value" type="text" inputmode="numeric" placeholder="예: 50,000,000"
+                  oninput="formatInput(this)"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm pr-10 text-right">
+                <span class="absolute right-3 top-2 text-slate-400 text-sm">원</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="text-sm text-slate-600 w-24 shrink-0">보험 해약환급금</span>
+              <div class="relative flex-1">
+                <input id="insurance-value" type="text" inputmode="numeric" placeholder="예: 2,000,000"
+                  oninput="formatInput(this)"
+                  class="w-full border border-slate-200 rounded-lg px-3 py-2 text-sm pr-10 text-right">
+                <span class="absolute right-3 top-2 text-slate-400 text-sm">원</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 나이 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-1.5">
+            나이 (만 나이) <span class="text-red-500">*</span>
+          </label>
+          <input id="age" type="number" min="19" max="99" placeholder="예: 38"
+            class="w-full border border-slate-200 rounded-lg px-3 py-2.5 text-sm">
+        </div>
+
+        <!-- 건강 상태 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">건강 상태 (근로능력에 영향이 있나요?)</label>
+          <div class="flex gap-3">
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="health" value="yes"
+                onchange="document.getElementById('has-health-issues').value='yes'" class="accent-blue-700">
+              있음 (질병·장애·고령 등)
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm flex-1">
+              <input type="radio" name="health" value="no" checked
+                onchange="document.getElementById('has-health-issues').value='no'" class="accent-blue-700">
+              없음
+            </label>
+          </div>
+          <input type="hidden" id="has-health-issues" value="no">
+        </div>
+
+        <!-- 채무 발생 원인 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">
+            채무 발생 주요 원인
+            <span class="text-slate-400 font-normal ml-1">(복수 선택 가능)</span>
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="business" class="accent-blue-700"> 사업 실패·폐업
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="medical" class="accent-blue-700"> 의료비·질병
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="living" class="accent-blue-700"> 생활비 부족
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="investment" class="accent-blue-700"> 투자 손실
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="unemployment" class="accent-blue-700"> 실직·소득 감소
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm">
+              <input type="checkbox" name="debt-cause" value="guarantee" class="accent-blue-700"> 보증 채무
+            </label>
+            <label class="flex items-center gap-2 p-3 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 text-sm col-span-1 sm:col-span-2 border-amber-200 bg-amber-50">
+              <input type="checkbox" name="debt-cause" value="gambling" class="accent-amber-600">
+              <span>
+                도박·사행성 채무
+                <span class="block text-xs text-amber-700 mt-0.5">도박 관련 채무는 개인파산 면책불허가 사유에 해당할 수 있습니다 (법 제564조)</span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <!-- 이전 채무조정 이력 -->
+        <div>
+          <label class="block text-sm font-medium text-slate-700 mb-2">
+            이전에 채무조정을 신청한 적이 있나요?
+            <span class="text-slate-400 font-normal ml-1">(복수 선택 가능)</span>
+          </label>
+          <div class="space-y-2.5">
+
+            <!-- 없음 -->
+            <label class="flex items-center gap-2.5 px-3 py-2.5 border border-slate-200 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+              <input type="checkbox" name="prior-adj" value="none" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="togglePriorNone(this)" checked>
+              <span class="text-sm font-medium text-slate-700">없음 (처음 신청)</span>
+            </label>
+
+            <div id="prior-detail-sections" class="space-y-2.5 hidden">
+
+            <!-- 개인회생 -->
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="px-3 py-1.5 text-xs font-semibold text-slate-500 bg-slate-50 border-b border-slate-100">개인회생 <span class="font-normal">(면책 확정 후 5년이 지나지 않으면 기각 사유)</span></div>
+              <div class="divide-y divide-slate-100">
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="rehab-done-recent" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">면책 확정 후 5년 미경과 <span class="text-xs text-red-500 ml-1">(기각 사유 — 제595조 제5호)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="rehab-done-ok" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">면책 확정 후 5년 이상 경과 <span class="text-xs text-slate-500 ml-1">(다른 요건 별도 확인)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="rehab-cancel" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">인가 취소·기각·폐지</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="rehab-ongoing" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">현재 진행 중</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 개인파산 -->
+            <div class="border border-slate-200 rounded-lg overflow-hidden">
+              <div class="px-3 py-1.5 text-xs font-semibold text-slate-500 bg-slate-50 border-b border-slate-100">개인파산 <span class="font-normal">(면책 확정 후 7년이 지나지 않으면 면책불허가 사유)</span></div>
+              <div class="divide-y divide-slate-100">
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="bankrupt-done-recent" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">면책 확정 후 7년 미경과 <span class="text-xs text-red-500 ml-1">(면책불허가 사유 — 제564조 제1항 제4호)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="bankrupt-done-ok" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">면책 확정 후 7년 이상 경과 <span class="text-xs text-slate-500 ml-1">(다른 요건 별도 확인)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="bankrupt-denied" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">면책불허가 결정 <span class="text-xs text-amber-600 ml-1">(이전 불허가 사유 재확인 필요)</span></span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="bankrupt-cancel" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">파산선고 취소·기각</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3 py-2.5 cursor-pointer hover:bg-blue-50 transition-colors">
+                  <input type="checkbox" name="prior-adj" value="bankrupt-ongoing" class="prior-adj-cb w-4 h-4 accent-blue-600" onchange="uncheckPriorNone(this)">
+                  <span class="text-sm text-slate-700">현재 진행 중</span>
+                </label>
+              </div>
+            </div>
+            </div><!-- /prior-detail-sections -->
+
+          </div>
+          <p class="text-xs text-slate-400 mt-2">해당되는 항목을 모두 선택해 주세요. 과거 절차와 면책 확정일에 따라 적용 조문과 추가 확인사항이 달라집니다.</p>
+        </div>
+
+        <div class="disclaimer-box flex gap-2">
+          <span class="shrink-0">⚠️</span>
+          <span>입력하신 내용은 진단 참고용으로만 활용되며, 법률상담이나 법적 결론을 제공하지 않습니다. 모든 결과는 참고용이며, 최종 판단은 법원 결정 및 전문가 검토에 따라 달라질 수 있습니다.</span>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <!-- 버튼 영역 -->
+  <div class="flex justify-between mt-6">
+    <button id="btn-prev" onclick="prevStep()"
+      class="hidden items-center gap-2 px-6 py-3 border border-slate-300 rounded-xl text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors" style="display:none">
+      ← 이전
+    </button>
+    <div class="flex-1"></div>
+    <button id="btn-next" onclick="nextStep()"
+      class="inline-flex items-center gap-2 bg-blue-700 text-white px-8 py-3 rounded-xl font-medium text-sm hover:bg-blue-800 transition-colors">
+      다음 →
+    </button>
+    <button id="btn-submit" onclick="submitDiagnosis()"
+      class="inline-flex items-center gap-2 bg-green-600 text-white px-8 py-3 rounded-xl font-medium text-sm hover:bg-green-700 transition-colors" style="display:none">
+      진단 결과 보기 ✓
+    </button>
+  </div>
+</div>
+
+<div id="footer-placeholder"></div>
+<div id="toast"></div>
+
+<script src="js/main.js"></script>
+<script src="js/diagnosis.js"></script>
+<script>
+  initPage('diagnosis');
+  goStep(1);
+
+  function formatInput(el) {
+    const raw = el.value.replace(/[^0-9]/g, '');
+    el.value = raw === '' ? '' : Number(raw).toLocaleString('ko-KR');
+  }
+
+  function toggleArrearsFields(show) {
+    document.getElementById('arrears-details').classList.toggle('hidden', !show);
+    document.getElementById('legal-action-section').classList.toggle('hidden', !show);
+    if (!show) {
+      document.getElementById('arrears-period').value = '';
+      // 법적 조치 체크 초기화
+      document.querySelectorAll('input[name="legal-action"]').forEach(c => c.checked = false);
+    }
+  }
+
+  function toggleIncomeFields(show) {
+    document.getElementById('income-details').classList.toggle('hidden', !show);
+    if (!show) {
+      document.getElementById('income-type').value = '';
+      document.getElementById('monthly-income').value = '';
+    }
+  }
+
+  function toggleLegalNone(cb) {
+    if (cb.checked) {
+      document.querySelectorAll('input[name="legal-action"]').forEach(c => {
+        if (c !== cb) c.checked = false;
+      });
+    }
+  }
+
+  // 다른 법적 조치를 체크하면 '해당 없음'은 자동 해제
+  function uncheckLegalNone(cb) {
+    if (cb.checked) {
+      const none = document.getElementById('legal-none');
+      if (none) none.checked = false;
+    }
+  }
+
+  // ── 이전 채무조정 체크박스 ──
+  function togglePriorNone(cb) {
+    const sections = document.getElementById('prior-detail-sections');
+    if (cb.checked) {
+      document.querySelectorAll('input[name="prior-adj"]').forEach(c => {
+        if (c !== cb) c.checked = false;
+      });
+      if (sections) sections.classList.add('hidden');
+    } else {
+      if (sections) sections.classList.remove('hidden');
+    }
+  }
+
+  function uncheckPriorNone(cb) {
+    if (cb.checked) {
+      const noneCb = document.querySelector('input[name="prior-adj"][value="none"]');
+      if (noneCb) noneCb.checked = false;
+      const sections = document.getElementById('prior-detail-sections');
+      if (sections) sections.classList.remove('hidden');
+
+      // 같은 그룹(ccrs / rehab / bankrupt) 내 다른 항목 해제
+      const prefix = cb.value.split('-')[0]; // 'ccrs', 'rehab', 'bankrupt'
+      document.querySelectorAll('input[name="prior-adj"]').forEach(c => {
+        if (c !== cb && c.value.startsWith(prefix + '-')) c.checked = false;
+      });
+    }
+  }
+
+</script>
+</body>
+</html>

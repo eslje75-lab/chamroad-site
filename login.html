@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>로그인 / 회원가입 | 챔로드</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/styles.css">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#533afd">
+  <style>
+    .auth-tab { transition: color 0.2s, border-color 0.2s; }
+    .auth-tab.active { color: #1d4ed8; border-bottom: 2px solid #1d4ed8; }
+    .auth-tab:not(.active) { color: #64748b; border-bottom: 2px solid transparent; }
+    .input-field {
+      width: 100%; padding: 0.625rem 0.875rem; border: 1.5px solid #e2e8f0;
+      border-radius: 0.625rem; font-size: 0.9rem; outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .input-field:focus { border-color: #3b82f6; box-shadow: 0 0 0 3px rgba(59,130,246,0.12); }
+    .input-field.error { border-color: #ef4444; }
+    .error-msg { color: #ef4444; font-size: 0.75rem; margin-top: 0.25rem; display: none; }
+    .error-msg.show { display: block; }
+    .btn-primary {
+      width: 100%; padding: 0.75rem; background: #1d4ed8; color: white;
+      border-radius: 0.625rem; font-weight: 600; font-size: 0.95rem;
+      transition: background 0.2s; cursor: pointer; border: none;
+    }
+    .btn-primary:hover { background: #1e40af; }
+    .btn-primary:disabled { background: #93c5fd; cursor: not-allowed; }
+    .form-panel { display: none; }
+    .form-panel.active { display: block; animation: fadeIn 0.2s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+    .alert-box { padding: 0.75rem 1rem; border-radius: 0.5rem; font-size: 0.875rem; margin-bottom: 1rem; display: none; }
+    .alert-box.show { display: block; }
+    .alert-error   { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; }
+    .alert-success { background: #f0fdf4; color: #15803d; border: 1px solid #bbf7d0; }
+    .pw-toggle { position: absolute; right: 0.75rem; top: 50%; transform: translateY(-50%); cursor: pointer; color: #94a3b8; }
+    .pw-toggle:hover { color: #475569; }
+    /* 하단 안내문 — 가운데 정렬 문장이 들쭉날쭉해 보이던 문제.
+       keep-all: 한글을 음절이 아니라 단어(어절) 단위로만 끊는다.
+       balance:  줄 길이를 고르게 나눠 "돕는 / 정보 제공 플랫폼입니다" 같은 어색한 끊김을 없앤다.
+       max-width: 한 줄이 너무 길어지면 balance만으로는 정리가 안 되므로 폭 자체를 제한. */
+    .auth-notice {
+      word-break: keep-all;
+      text-wrap: balance;
+      max-width: 24rem;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 min-h-screen flex flex-col">
+
+  <!-- 상단 로고 -->
+  <header class="bg-white border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 h-14 flex items-center">
+      <a href="index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 rounded-lg flex items-center justify-center" style="background:#533afd">
+          <svg class="w-4.5 h-4.5" viewBox="0 0 20 20" fill="none">
+            <path d="M2 18L10 5L18 18" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="10" y1="8.5" x2="10" y2="11.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+            <line x1="10" y1="14" x2="10" y2="17" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="font-bold text-slate-800 text-lg tracking-tight">챔로드</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- 메인 카드 -->
+  <main class="flex-1 flex items-center justify-center px-4 py-10">
+    <div class="w-full max-w-md">
+
+      <!-- 상단 안내 -->
+      <div class="text-center mb-6">
+        <h1 class="text-2xl font-bold text-slate-800 mb-1">챔로드에 오신 것을 환영합니다</h1>
+        <p class="text-slate-500 text-sm">회원가입하고 진단 결과·진행 현황을 저장하세요</p>
+      </div>
+
+      <div class="bg-white rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+
+        <!-- 탭 -->
+        <div class="flex border-b border-slate-100">
+          <button id="tab-login"  class="auth-tab active flex-1 py-3.5 text-sm font-semibold" onclick="switchTab('login')">로그인</button>
+          <button id="tab-signup" class="auth-tab flex-1 py-3.5 text-sm font-semibold" onclick="switchTab('signup')">회원가입</button>
+        </div>
+
+        <div class="p-6">
+
+          <!-- ── 로그인 폼 ── -->
+          <div id="panel-login" class="form-panel active">
+            <div id="login-alert" class="alert-box alert-error"></div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">이메일</label>
+                <input id="l-email" type="email" class="input-field" placeholder="example@email.com" autocomplete="email">
+                <p id="l-email-err" class="error-msg">이메일을 입력해주세요.</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">비밀번호</label>
+                <div class="relative">
+                  <input id="l-pw" type="password" class="input-field pr-10" placeholder="비밀번호" autocomplete="current-password">
+                  <button type="button" class="pw-toggle" onclick="togglePw('l-pw', this)" tabindex="-1">
+                    <svg id="l-pw-icon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                  </button>
+                </div>
+                <p id="l-pw-err" class="error-msg">비밀번호를 입력해주세요.</p>
+              </div>
+
+              <div class="text-right">
+                <button type="button" class="text-sm text-slate-500 hover:text-blue-600 hover:underline" onclick="showFindAccount()">아이디 · 비밀번호 찾기</button>
+              </div>
+
+              <button id="login-btn" class="btn-primary" onclick="doLogin()">로그인</button>
+            </div>
+          </div>
+
+          <!-- ── 회원가입 폼 ── -->
+          <div id="panel-signup" class="form-panel">
+            <div id="signup-alert" class="alert-box alert-error"></div>
+
+            <div class="space-y-4">
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">이름</label>
+                <input id="s-name" type="text" class="input-field" placeholder="홍길동" autocomplete="name">
+                <p id="s-name-err" class="error-msg">이름을 입력해주세요.</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">이메일</label>
+                <div class="flex gap-2">
+                  <input id="s-email" type="email" class="input-field flex-1" placeholder="example@email.com" autocomplete="email">
+                  <button id="s-code-btn" type="button" onclick="sendSignupCode()"
+                    class="bg-blue-700 text-white px-4 rounded-xl text-sm hover:bg-blue-800 transition-colors shrink-0 whitespace-nowrap">인증번호 받기</button>
+                </div>
+                <p id="s-email-err" class="error-msg">올바른 이메일을 입력해주세요.</p>
+
+                <!-- 이메일 인증코드 — 확인해야 가입이 완료된다(미인증 계정을 아예 만들지 않는다) -->
+                <div id="s-otp-box" class="hidden mt-2">
+                  <div class="flex gap-2 items-center">
+                    <div class="relative flex-1">
+                      <input id="s-otp" type="text" inputmode="numeric" maxlength="6" placeholder="인증번호 6자리"
+                        class="input-field w-full tracking-widest" style="padding-right:3.5rem" autocomplete="one-time-code">
+                      <span id="s-otp-timer" class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-medium text-slate-400 tabular-nums"></span>
+                    </div>
+                    <button id="s-otp-btn" type="button" onclick="verifySignupCode()"
+                      class="bg-blue-700 text-white px-4 py-2.5 rounded-xl text-sm hover:bg-blue-800 transition-colors shrink-0">확인</button>
+                  </div>
+                </div>
+                <p id="s-otp-msg" class="text-xs mt-1.5 hidden"></p>
+                <!-- 이미 가입된 이메일일 때만 노출(서버 409 응답 기준). 다음 행동을 바로 제시한다. -->
+                <!-- 문구는 바로 위 빨간 에러줄(s-email-err)이 담당한다. 여기는 '다음 행동'만. -->
+                <p id="s-email-dup" class="hidden text-xs text-slate-500 mt-1.5">
+                  <button type="button" class="text-blue-600 hover:underline font-medium" onclick="goLoginWithEmail()">이 이메일로 로그인</button>
+                  <span class="text-slate-300 mx-1">·</span>
+                  <a href="find-account.html" class="text-blue-600 hover:underline">비밀번호를 잊으셨나요?</a>
+                </p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">비밀번호 <span class="text-slate-400 font-normal text-xs">(8자 이상, 영문·숫자·특수문자 포함)</span></label>
+                <div class="relative">
+                  <input id="s-pw" type="password" class="input-field pr-10" placeholder="영문·숫자·특수문자 포함 8자 이상" autocomplete="new-password">
+                  <button type="button" class="pw-toggle" onclick="togglePw('s-pw', this)" tabindex="-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                  </button>
+                </div>
+                <p id="s-pw-err" class="error-msg">비밀번호는 8자 이상이어야 합니다.</p>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-slate-700 mb-1.5">비밀번호 확인</label>
+                <div class="relative">
+                  <input id="s-pw2" type="password" class="input-field pr-10" placeholder="비밀번호 재입력" autocomplete="new-password">
+                  <button type="button" class="pw-toggle" onclick="togglePw('s-pw2', this)" tabindex="-1">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                  </button>
+                </div>
+                <p id="s-pw2-err" class="error-msg">비밀번호가 일치하지 않습니다.</p>
+              </div>
+
+              <fieldset class="space-y-2.5" aria-describedby="s-consents-err">
+                <legend class="text-sm font-semibold text-slate-700 mb-2">필수 확인 및 동의</legend>
+                <label class="flex items-start gap-2 cursor-pointer select-none">
+                  <input id="s-age" type="checkbox" class="w-4 h-4 mt-0.5 accent-blue-700">
+                  <span class="text-sm text-slate-600"><strong>[필수] 만 14세 이상</strong>임을 확인합니다.</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer select-none">
+                  <input id="s-terms" type="checkbox" class="w-4 h-4 mt-0.5 accent-blue-700">
+                  <span class="text-sm text-slate-600"><strong>[필수]</strong> 법률대리가 아닌 정보 제공 서비스임을 이해하고 <a href="terms.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline">이용약관</a>에 동의합니다.</span>
+                </label>
+                <label class="flex items-start gap-2 cursor-pointer select-none">
+                  <input id="s-privacy" type="checkbox" class="w-4 h-4 mt-0.5 accent-blue-700">
+                  <span class="text-sm text-slate-600"><strong>[필수] 개인정보 수집·이용 동의</strong> — 회원 가입·관리 목적으로 이름·이메일·비밀번호를 수집하며 회원 탈퇴 시까지 보관합니다(법령상 별도 보존 항목 제외). 동의를 거부할 수 있으나 회원 기능은 이용할 수 없습니다. <a href="privacy.html" target="_blank" rel="noopener" class="text-blue-600 hover:underline">자세히 보기</a></span>
+                </label>
+              </fieldset>
+              <p id="s-consents-err" class="error-msg" role="alert">세 가지 필수 항목을 각각 확인해 주세요.</p>
+
+              <!-- 자동 가입 방지(Cloudflare Turnstile). main.js의 TURNSTILE_SITE_KEY가 비어 있으면
+                   위젯을 띄우지 않으므로 이 자리는 그대로 비어 있게 된다. -->
+              <div id="signup-turnstile"></div>
+
+              <button id="signup-btn" class="btn-primary" onclick="doSignup()">회원가입</button>
+
+              <p class="text-center text-sm text-slate-500">
+                이미 계정이 있으신가요?
+                <button type="button" class="text-blue-600 hover:underline" onclick="switchTab('login')">로그인</button>
+              </p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- 하단 안내 — 두 문장을 각각 <p>로 둔다. <br>로 붙여 두면 text-wrap:balance가
+           두 문장을 한 덩어리로 보고 균형을 잡아 줄 나눔이 오히려 이상해진다. -->
+      <div class="mt-4 px-4">
+        <p class="auth-notice text-center text-xs text-slate-400 leading-relaxed">
+          챔로드는 개인회생·파산 절차를 스스로 이해하고 준비할 수 있도록 돕는 정보 제공 플랫폼입니다.
+        </p>
+        <p class="auth-notice text-center text-xs text-slate-400 leading-relaxed mt-1">
+          법률상담·법률대리·사건 수임 또는 결과 보장을 제공하지 않습니다.
+        </p>
+      </div>
+    </div>
+  </main>
+
+<script src="js/main.js"></script>
+<script>
+  // next 파라미터는 같은 사이트 안의 주소만 허용 (외부 사이트·javascript: 주소 차단)
+  function getNextUrl() {
+    const next = new URLSearchParams(location.search).get('next');
+    if (!next) return 'index.html';
+    try {
+      const u = new URL(next, location.href);
+      if (u.origin === location.origin) return u.href;
+    } catch (e) {}
+    return 'index.html';
+  }
+
+  // 이미 로그인된 경우 리다이렉트
+  if (Auth.isLoggedIn()) {
+    location.replace(getNextUrl());
+  }
+
+  function switchTab(tab) {
+    document.getElementById('panel-login').classList.toggle('active',  tab === 'login');
+    document.getElementById('panel-signup').classList.toggle('active', tab === 'signup');
+    document.getElementById('tab-login').classList.toggle('active',  tab === 'login');
+    document.getElementById('tab-signup').classList.toggle('active', tab === 'signup');
+    hideAlerts();
+    if (tab === 'signup') renderTurnstile();   // 패널이 보이는 순간에 그린다(아래 주석 참조)
+  }
+
+  function hideAlerts() {
+    document.querySelectorAll('.alert-box').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('.error-msg').forEach(el => el.classList.remove('show'));
+    document.querySelectorAll('.input-field').forEach(el => el.classList.remove('error'));
+    document.getElementById('s-email-dup').classList.add('hidden');
+  }
+
+  // 중복 안내에서 '이 이메일로 로그인' — 입력한 주소를 로그인 칸으로 옮겨준다.
+  function goLoginWithEmail() {
+    const email = document.getElementById('s-email').value.trim();
+    switchTab('login');
+    const target = document.getElementById('l-email');
+    if (target) { target.value = email; document.getElementById('l-pw').focus(); }
+  }
+
+  function showAlert(id, msg) {
+    const el = document.getElementById(id);
+    el.textContent = msg;
+    el.classList.add('show');
+    scrollIntoViewSafely(el);   // 경고는 폼 맨 위에 있어 스크롤을 내린 상태면 안 보인다
+  }
+
+  // 처리 중 버튼 상태 — 누른 즉시 반응이 보여야 "먹통인가?" 하는 오해가 없다.
+  function setBusy(btnId, busy, label) {
+    const b = document.getElementById(btnId);
+    if (!b) return;
+    b.disabled = busy;
+    if (busy) { b.dataset.label = b.textContent; b.textContent = label; }
+    else if (b.dataset.label) { b.textContent = b.dataset.label; }
+  }
+
+  function fieldError(fieldId, errId, msg) {
+    const f = document.getElementById(fieldId);
+    const e = document.getElementById(errId);
+    if (msg) {
+      f.classList.add('error'); e.textContent = msg; e.classList.add('show'); f.focus();
+      scrollIntoViewSafely(f);   // 폼이 길어 화면 밖에 있으면 focus만으로는 못 볼 수 있다
+      return true;
+    }
+    f.classList.remove('error'); e.classList.remove('show'); return false;
+  }
+
+  // 오류를 화면 가운데로 끌어온다. 긴 폼에서 아래쪽 버튼을 누르면 위쪽 메시지가
+  // 스크롤 밖이라 "눌렀는데 아무 일도 안 일어난다"고 느끼게 되는 문제를 막는다.
+  function scrollIntoViewSafely(el) {
+    if (!el || typeof el.scrollIntoView !== 'function') return;
+    try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) { el.scrollIntoView(); }
+  }
+
+  function togglePw(inputId, btn) {
+    const inp = document.getElementById(inputId);
+    const isHidden = inp.type === 'password';
+    inp.type = isHidden ? 'text' : 'password';
+    btn.querySelector('svg').innerHTML = isHidden
+      ? `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"/>`
+      : `<path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>`;
+  }
+
+  let _authBusy = false;
+  async function doLogin() {
+    hideAlerts();
+    const email    = document.getElementById('l-email').value.trim();
+    const password = document.getElementById('l-pw').value;
+
+    let hasErr = false;
+    if (!email)    { fieldError('l-email', 'l-email-err', '이메일을 입력해주세요.'); hasErr = true; }
+    if (!password) { fieldError('l-pw', 'l-pw-err', '비밀번호를 입력해주세요.'); hasErr = true; }
+    if (hasErr || _authBusy) return;
+
+    _authBusy = true;
+    setBusy('login-btn', true, '로그인 중…');
+    const result = await Auth.login(email, password, false);
+    _authBusy = false;
+    setBusy('login-btn', false);
+    if (!result.ok) { showAlert('login-alert', result.error); return; }
+
+    if (result.syncWarning) {
+      showAlert('login-alert', '로그인은 완료됐지만 진행 자료 동기화가 끝나지 않았습니다. 자료는 이 기기에 보존되어 자동으로 다시 시도합니다. 네트워크를 확인해 주세요.');
+      setTimeout(() => location.replace(getNextUrl()), 1800);
+      return;
+    }
+
+    location.replace(getNextUrl());
+  }
+
+  async function doSignup() {
+    hideAlerts();
+    const name  = document.getElementById('s-name').value.trim();
+    const email = document.getElementById('s-email').value.trim();
+    const pw    = document.getElementById('s-pw').value;
+    const pw2   = document.getElementById('s-pw2').value;
+    const ageConfirmed = document.getElementById('s-age').checked;
+    const termsAgreed = document.getElementById('s-terms').checked;
+    const privacyAgreed = document.getElementById('s-privacy').checked;
+
+    let hasErr = false;
+    if (!name)  { fieldError('s-name',  's-name-err',  '이름을 입력해주세요.'); hasErr = true; }
+    if (!email || !email.includes('@')) { fieldError('s-email', 's-email-err', '올바른 이메일을 입력해주세요.'); hasErr = true; }
+    const pwErr = passwordError(pw);
+    if (pwErr) { fieldError('s-pw', 's-pw-err', pwErr); hasErr = true; }
+    if (pw !== pw2) { fieldError('s-pw2', 's-pw2-err', '비밀번호가 일치하지 않습니다.'); hasErr = true; }
+    if (!ageConfirmed || !termsAgreed || !privacyAgreed) {
+      const e = document.getElementById('s-consents-err');
+      e.textContent = '만 14세 이상 확인, 이용약관 동의, 개인정보 수집·이용 동의를 각각 체크해 주세요.';
+      e.classList.add('show');
+      hasErr = true;
+    }
+    // 이메일 인증이 끝나야 가입할 수 있다(서버도 같은 조건을 다시 확인한다).
+    if (!_emailVerified) {
+      otpMsg('이메일 인증을 먼저 완료해주세요.', 'err');
+      fieldError('s-email', 's-email-err', '이메일 인증이 필요합니다.');
+      hasErr = true;
+    }
+    if (hasErr || _authBusy) return;
+
+    _authBusy = true;
+    setBusy('signup-btn', true, '가입 처리 중…');
+    const result = await Auth.signup(name, email, pw, { ageConfirmed, termsAgreed, privacyAgreed });
+    _authBusy = false;
+    setBusy('signup-btn', false);
+    if (!result.ok) {
+      // 이메일 중복(409)은 페이지 맨 위 경고 대신 이메일 칸 바로 아래에 띄운다.
+      // 어느 칸이 문제인지 즉시 보이고, 로그인·비밀번호 찾기로 바로 갈 수 있게.
+      if (result.status === 409) {
+        fieldError('s-email', 's-email-err', '이미 가입된 이메일입니다.');
+        document.getElementById('s-email-dup').classList.remove('hidden');
+        return;
+      }
+      showAlert('signup-alert', result.error);
+      return;
+    }
+
+    if (result.syncWarning) {
+      showAlert('signup-alert', '가입은 완료됐지만 진행 자료 동기화가 끝나지 않았습니다. 자료는 이 기기에 보존되어 자동으로 다시 시도합니다. 네트워크를 확인해 주세요.');
+      setTimeout(() => location.replace(getNextUrl()), 1800);
+      return;
+    }
+
+    location.replace(getNextUrl());
+  }
+
+  /* ── 자동 가입 방지(Cloudflare Turnstile) ──
+     사이트 키가 없으면 스크립트조차 불러오지 않는다(불필요한 외부 요청·의존 제거).
+     ⚠️explicit 렌더 + 지연 렌더인 이유: 회원가입 패널은 .form-panel{display:none}으로 시작한다.
+       숨겨진 컨테이너에 그리면 위젯 폭이 0으로 잡혀 깨지므로, 패널이 실제로 보이는
+       시점(회원가입 탭 클릭)에 딱 한 번 그린다. 스크립트 로드와 탭 클릭 중
+       무엇이 먼저 일어나도 되도록 양쪽에서 renderTurnstile()을 호출한다. */
+  let _tsWidgetId = null;
+  let _tsReady = false;
+
+  function renderTurnstile() {
+    if (!_tsReady || _tsWidgetId !== null) return;                 // 미로드 or 이미 그림
+    if (!document.getElementById('panel-signup').classList.contains('active')) return;
+    try {
+      _tsWidgetId = turnstile.render('#signup-turnstile', {
+        sitekey: TURNSTILE_SITE_KEY,
+        action: 'signup',
+        theme: 'light',
+      });
+      document.getElementById('signup-turnstile').classList.add('mb-1');
+    } catch (e) { _tsWidgetId = null; }   // 렌더 실패 시 캡차 없이 진행(서버가 최종 판정)
+  }
+
+  function initTurnstile() {
+    if (typeof TURNSTILE_SITE_KEY === 'undefined' || !TURNSTILE_SITE_KEY) return;
+    window.onTurnstileLoad = () => { _tsReady = true; renderTurnstile(); };
+    const s = document.createElement('script');
+    s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?onload=onTurnstileLoad&render=explicit';
+    s.async = true; s.defer = true;
+    document.head.appendChild(s);
+  }
+  initTurnstile();
+
+  function showFindAccount() {
+    location.href = 'find-account.html';
+  }
+
+  // 이메일을 고치기 시작하면 중복 안내와 인증 상태를 함께 되돌린다.
+  // (인증은 '그 주소'에 대한 것이라, 주소가 바뀌면 무효다)
+  document.getElementById('s-email').addEventListener('input', () => {
+    document.getElementById('s-email-dup').classList.add('hidden');
+    document.getElementById('s-email').classList.remove('error');
+    document.getElementById('s-email-err').classList.remove('show');
+    if (_emailVerified) resetEmailVerification();
+  });
+
+  /* ── 가입 이메일 인증 ──
+     오타난 주소로 가입하면 비밀번호 재설정이 영영 불가능하고, 결제 시 법정 서면(주문확인 메일)과
+     환불 안내도 도달하지 않는다. 그래서 코드 확인을 마친 주소로만 계정을 만든다.
+     Turnstile 토큰은 '메일이 나가는' 이 단계에서 쓴다 — 캡차를 두 번 풀게 하지 않는다. */
+  let _emailVerified = false;
+  let _sendBusy = false, _otpBusy = false;
+  let _otpTimerId = null;
+
+  function otpMsg(text, tone) {
+    const el = document.getElementById('s-otp-msg');
+    if (!text) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    el.className = 'text-xs mt-1.5 ' + (tone === 'err' ? 'text-red-500' : tone === 'ok' ? 'text-green-600' : 'text-slate-500');
+    el.textContent = text;
+  }
+
+  function otpStopTimer() {
+    if (_otpTimerId) { clearInterval(_otpTimerId); _otpTimerId = null; }
+    const t = document.getElementById('s-otp-timer');
+    if (t) t.textContent = '';
+  }
+
+  function otpStartTimer(sec) {
+    otpStopTimer();
+    let left = Math.max(0, parseInt(sec, 10) || 0);
+    const el = document.getElementById('s-otp-timer');
+    const tick = () => {
+      if (left <= 0) {
+        otpStopTimer();
+        document.getElementById('s-otp').disabled = true;
+        document.getElementById('s-otp-btn').disabled = true;
+        otpMsg('인증번호가 만료되었습니다. [재발송]을 눌러 새 번호를 받아주세요.', 'err');
+        return;
+      }
+      el.textContent = Math.floor(left / 60) + ':' + String(left % 60).padStart(2, '0');
+      el.classList.toggle('text-red-500', left <= 30);
+      el.classList.toggle('text-slate-400', left > 30);
+      left--;
+    };
+    document.getElementById('s-otp').disabled = false;
+    document.getElementById('s-otp-btn').disabled = false;
+    tick();
+    _otpTimerId = setInterval(tick, 1000);
+  }
+
+  // 인증 상태 해제 — 이메일을 바꾸면 처음부터 다시 받아야 한다.
+  function resetEmailVerification() {
+    _emailVerified = false;
+    otpStopTimer();
+    document.getElementById('s-otp-box').classList.add('hidden');
+    document.getElementById('s-otp').value = '';
+    document.getElementById('s-email').readOnly = false;
+    const btn = document.getElementById('s-code-btn');
+    btn.disabled = false;
+    btn.textContent = '인증번호 받기';
+    btn.className = 'bg-blue-700 text-white px-4 rounded-xl text-sm hover:bg-blue-800 transition-colors shrink-0 whitespace-nowrap';
+    otpMsg('', '');
+  }
+
+  async function sendSignupCode() {
+    if (_sendBusy) return;
+    const email = document.getElementById('s-email').value.trim();
+    if (!email || !email.includes('@')) {
+      fieldError('s-email', 's-email-err', '올바른 이메일을 입력해주세요.');
+      return;
+    }
+    // 메일 발송이 걸린 지점이라 자동화 방지를 여기서 통과해야 한다.
+    let tsToken = '';
+    if (_tsWidgetId !== null) {
+      tsToken = turnstile.getResponse(_tsWidgetId) || '';
+      if (!tsToken) { otpMsg('아래 자동 가입 방지 확인을 먼저 완료해주세요.', 'err'); return; }
+    }
+
+    const btn = document.getElementById('s-code-btn');
+    _sendBusy = true; btn.disabled = true;
+    otpMsg('인증번호를 보내는 중…', '');
+    const r = await Auth.sendSignupCode(email, tsToken);
+    _sendBusy = false; btn.disabled = false;
+    if (_tsWidgetId !== null) turnstile.reset(_tsWidgetId);   // 토큰은 1회용
+
+    if (!r.ok) {
+      if (r.status === 409) {   // 이미 가입된 주소 — 로그인·비밀번호 찾기로 안내
+        fieldError('s-email', 's-email-err', '이미 가입된 이메일입니다.');
+        document.getElementById('s-email-dup').classList.remove('hidden');
+        otpMsg('', '');
+        return;
+      }
+      otpMsg(r.error || '인증번호 발송에 실패했습니다.', 'err');
+      return;
+    }
+    document.getElementById('s-otp-box').classList.remove('hidden');
+    document.getElementById('s-otp').focus();
+    btn.textContent = '재발송';
+    otpMsg('입력하신 주소로 인증번호를 보냈습니다. 메일함(스팸함 포함)을 확인해주세요.', 'ok');
+    otpStartTimer(r.expiresIn || 180);
+  }
+
+  async function verifySignupCode() {
+    if (_otpBusy) return;
+    const email = document.getElementById('s-email').value.trim();
+    const code = document.getElementById('s-otp').value.replace(/\D/g, '');
+    if (!code) { otpMsg('인증번호를 입력해주세요.', 'err'); return; }
+    const btn = document.getElementById('s-otp-btn');
+    _otpBusy = true; btn.disabled = true;
+    const r = await Auth.verifySignupCode(email, code);
+    _otpBusy = false; btn.disabled = false;
+    if (!r.ok) { otpMsg(r.error || '인증에 실패했습니다.', 'err'); return; }
+
+    _emailVerified = true;
+    otpStopTimer();
+    document.getElementById('s-otp-box').classList.add('hidden');
+    document.getElementById('s-email').readOnly = true;   // 인증된 주소가 바뀌지 않게
+    const sendBtn = document.getElementById('s-code-btn');
+    sendBtn.disabled = true;
+    sendBtn.textContent = '✓ 인증완료';
+    sendBtn.className = 'bg-green-600 text-white px-4 rounded-xl text-sm shrink-0 whitespace-nowrap cursor-default';
+    otpMsg('이메일이 확인되었습니다. 나머지 정보를 입력해주세요.', 'ok');
+  }
+
+  // Enter 키 지원
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const loginActive = document.getElementById('panel-login').classList.contains('active');
+    if (loginActive) doLogin(); else doSignup();
+  });
+</script>
+</body>
+</html>
